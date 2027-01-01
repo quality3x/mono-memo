@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mono Memo</title>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>きみへのメモ</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mono Memo">
+<meta name="apple-mobile-web-app-title" content="きみへのメモ">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple.png">
 <link rel="icon" href="./icons/192.png">
@@ -243,8 +243,16 @@ article.sliding{transition:none}
 @keyframes revealTray{from{transform:translateX(var(--offset,-100%))}}
 }
 #panel #swipeDelete{max-width:58%;font-size:13px}
+
+.bar strong{font-size:24px;letter-spacing:.01em;white-space:nowrap;gap:5px}
+#panel #volume{width:clamp(100px,40%,250px);margin-left:auto;cursor:pointer}
+#percent{min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+[data-accent=yellow] #volume{accent-color:#c58e00}
+@media(max-width:800px){.bar strong{font-size:19px;gap:2px}.bar strong svg{width:34px}.bar{gap:8px}}
+@media(max-width:380px){.bar strong{font-size:16px}.bar strong svg{width:27px}.bar{gap:4px}.bar #add{padding:0 7px}}
+@media(prefers-reduced-motion:no-preference){button:active:not(:disabled){transform:scale(.96)}}
 </style>
-<header><div class="bar"><strong><i data-i="note"></i>Memo</strong>
+<header><div class="bar"><strong><i data-i="note"></i>きみへのメモ</strong>
 <label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button><button id="menu" title="すべてのメニュー" aria-label="すべてのメニュー"><i data-i="list"></i></button></div></header>
 <main><nav><button data-filter="all"><i data-i="note"></i>すべてのメモ</button><button data-filter="pin"><i data-i="pin"></i>ピン留め</button><button data-filter="bin"><i data-i="bin"></i>ゴミ箱</button><button id="bell" title="お知らせ" aria-label="お知らせ"><i data-i="bell"></i>お知らせ</button><button id="settings" title="設定" aria-label="設定"><i data-i="settings"></i>設定</button></nav><div class="board"><div class="row"><h1></h1><div class="tools"><button title="グリッド表示" id="grid"><i data-i="grid"></i></button><button title="リスト表示" id="list"><i data-i="list"></i></button></div></div><section></section></div></main>
 <dialog><div class="row"><span id="status"></span><button id="fix" title="ピン留め"><i data-i="pin"></i></button><button title="閉じる" id="closeBtn"><i data-i="close"></i></button></div>
@@ -252,6 +260,11 @@ article.sliding{transition:none}
 <div hidden id="panel" aria-labelledby="panelTitle">
 <div class="row"><h2 id="panelTitle"></h2></div>
 <div id="preferences">
+<details id="sounds"><summary data-art="12">効果音（SE）</summary>
+<label>操作音を鳴らす<input type="checkbox" id="sound"></label>
+<label>音量<input id="volume" type="range" min="0" max="100" step="1"><output id="percent" for="volume"></output></label>
+<div class="actions"><select aria-label="試聴する効果音" id="sampleSE"><option value="create">メモ作成</option><option value="trash">ゴミ箱へ移動</option><option value="restore">復元</option><option value="erase">完全削除</option><option value="pin">ピン留め</option><option value="unpin">ピン留め解除</option><option value="check">タスク完了</option></select><button class="black" id="listen">試聴する</button></div>
+<small id="soundInfo">最初にメモを保存したときに音が鳴ります。入力中の自動保存は無音です。</small></details>
 <details id="offline"><summary data-art="20">インストールとオフライン</summary>
 <p role="status" id="offlineState"></p>
 <div class="actions"><button class="black" id="installApp" hidden>アプリをインストール</button><button id="retryOffline" hidden>再試行</button></div>
@@ -306,7 +319,7 @@ article.sliding{transition:none}
 </div>
 <dialog id="jump" aria-label="すべてのメニュー"><div class="row"><h2>メニュー</h2><button title="閉じる"><i data-i="close"></i></button></div></dialog>
 <dialog id="welcome" aria-labelledby="welcomeTitle">
-<div id="mascot"></div><h2 id="welcomeTitle">Mono Memo へようこそ</h2>
+<div id="mascot"></div><h2 id="welcomeTitle">きみへのメモへようこそ</h2>
 <p>公式マスコットの猫、モノです。<br>まずは自分好みのノートにしよう。</p>
 <label>アクセント<select id="firstColor"><option value="mono">ブラック</option><option value="yellow">イエロー</option></select></label>
 <label>タブ表示<select id="firstTabs"><option value="full">名前とアイコン</option><option value="short">アイコンのみ</option></select></label>
@@ -475,7 +488,7 @@ function removeBySwipe(n){
  if(permanent)notes.splice(index,0,n)
  else n.bin=false
  alert($('#status').textContent)
- }
+ }else playCue(permanent?'erase':'trash')
  render()
 }
 function reveal(a,n,side,keyboard=false){
@@ -586,7 +599,7 @@ function render(){
  pin.className='pin'+(n.p?' on':'')
  pin.title=n.p?'ピン留めを解除':'ピン留め'
  pin.innerHTML=icon('pin')
- pin.onclick=e=>{e.stopPropagation();n.p=!n.p;if(!save())alert($('#status').textContent);render()}
+ pin.onclick=e=>{e.stopPropagation();n.p=!n.p;if(!save())alert($('#status').textContent);else playCue(n.p?'pin':'unpin');render()}
  a.append(pin)
  a.classList.add('swipeable')
  bindSwipe(a,n)
@@ -686,8 +699,12 @@ function choose(button){
 mark.onclick=()=>choose(mark);insert.onclick=()=>choose(insert)
 function update(){
  current.t=title.value;counter();current.parts=serialize();current.b=current.parts.map(p=>typeof p==="string"?p:names[p]).join("");current.time=Date.now()
- if(!notes.includes(current)){notes.unshift(current);filter='all';query.value=''}
- save();render()
+ const created=!notes.includes(current)
+ if(created){notes.unshift(current);filter='all';query.value=''}
+ const saved=save()
+ if(saved&&created)playCue('create')
+ render()
+ return saved&&!created
 }
 function format(command,value){
  if(!caret||!body.contains(caret.startContainer)){body.focus();return}
@@ -754,26 +771,88 @@ function edit(n){
  $('#done').textContent=n.bin?'復元':'完了'
  counter();dialog.showModal();title.focus()
 }
-$('#fix').onclick=()=>{current.p=!current.p;$('#fix').classList.toggle('on',current.p);update()}
+$('#fix').onclick=()=>{current.p=!current.p;$('#fix').classList.toggle('on',current.p);if(update())playCue(current.p?'pin':'unpin')}
 body.oninput=title.oninput=update
-$('#add').onclick=()=>{switchPage(false);edit({t:'',b:'',p:false})}
+$('#add').onclick=()=>{try{prepareSound()}catch{}switchPage(false);edit({t:'',b:'',p:false})}
 $('#closeBtn').onclick=()=>dialog.close()
-$('#done').onclick=()=>{if(current.bin){current.bin=false;filter='all';query.value='';render()}if(save())dialog.close()}
+$('#done').onclick=()=>{const restored=current.bin;if(current.bin){current.bin=false;filter='all';query.value='';render()}if(save()){if(restored)playCue('restore');dialog.close()}}
 $('#removeBtn').onclick=()=>{
+ const cue=current.bin?'erase':'trash',exists=notes.includes(current)
  if(current.bin){if(!confirm('このメモを完全に削除しますか？'))return;notes=notes.filter(n=>n!==current)}
  else current.bin=true
- if(save())dialog.close();render()}
+ if(save()){if(exists)playCue(cue);dialog.close()}render()}
 query.oninput=render
 document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{filter=el.dataset.filter;switchPage(false)})
 function view(list){area.classList.toggle('list',list);$('#list').classList.toggle('active',list);$('#grid').classList.toggle('active',!list)}
 for(const k of ['grid','list'])$('#'+k).onclick=()=>{prefs.layout=$('#layout').value=k;persist()}
 // Release history is newest first. Run node release.mjs for every update.
-const releases = [{"version":"1.7.0","changes":["ホーム画面から起動できるようになりました。設定からインストール方法を確認できます","初回の準備完了後は、オフラインでも起動・編集・検索・保存できます"]},{"version":"1.6.0","changes":["一覧でメモを左にスワイプすると削除ボタンが表示されます","設定のジェスチャーで、ゴミ箱への移動と確認付きの完全削除を選べます","右スワイプで編集、目印の変更、ピン留め・解除ができます"]},{"version":"1.5.0","changes":["メモ・ゴミ箱・設定をまとめて端末に保存し、JSONから復元できるようにしました","猫のモノが公式マスコットに。季節限定の冬テーマと6種類のイラストを配布","タブを8候補から1〜5個選び、好きな順に配置できるようにしました","初回起動時の設定とバックアップの読み込みを追加"]},{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
+const releases = [{"version":"1.8.0","changes":["アプリ名を「きみへのメモ」に変更しました。以前のメモと設定はそのまま使えます","メモ作成やゴミ箱への移動、復元などに7種類の効果音を追加しました","設定で効果音のオン・オフ、音量調整、試聴ができます"]},{"version":"1.7.0","changes":["ホーム画面から起動できるようになりました。設定からインストール方法を確認できます","初回の準備完了後は、オフラインでも起動・編集・検索・保存できます"]},{"version":"1.6.0","changes":["一覧でメモを左にスワイプすると削除ボタンが表示されます","設定のジェスチャーで、ゴミ箱への移動と確認付きの完全削除を選べます","右スワイプで編集、目印の変更、ピン留め・解除ができます"]},{"version":"1.5.0","changes":["メモ・ゴミ箱・設定をまとめて端末に保存し、JSONから復元できるようにしました","猫のモノが公式マスコットに。季節限定の冬テーマと6種類のイラストを配布","タブを8候補から1〜5個選び、好きな順に配置できるようにしました","初回起動時の設定とバックアップの読み込みを追加"]},{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
 const version=releases[0].version
 const baseTabs=['all','pin','bin','bell','settings']
-const prefs={swipeDelete:'trash',tabs:[...baseTabs],snowPack:false,winter:false,paper:'white',iconsOnly:false,accent:'mono',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
+const prefs={sound:true,volume:35,swipeDelete:'trash',tabs:[...baseTabs],snowPack:false,winter:false,paper:'white',iconsOnly:false,accent:'mono',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
+// Each note is [delay, start Hz, end Hz, duration, relative gain].
+const cues={
+ create:[[0,520,659,.14,.8],[.068,784,988,.21,.64]],
+ trash:[[0,410,230,.12,.85],[.07,247,132,.15,.72]],
+ erase:[[0,280,105,.16,.75]],
+ restore:[[0,392,523,.13,.74],[.07,659,784,.18,.63]],
+ pin:[[0,880,1175,.085,.68]],
+ unpin:[[0,784,587,.09,.66]],
+ check:[[0,659,880,.09,.64],[.046,988,1318,.12,.5]]
+}
+let audioContext,master
+function setGain(){
+ if(master)master.gain.setTargetAtTime(prefs.sound ? 0.18*(prefs.volume/100)**1.5:0,audioContext.currentTime,.006)
+}
+function prepareSound(){
+ const Audio=window.AudioContext||window.webkitAudioContext
+ if(!prefs.sound||!prefs.volume||!Audio)return
+ if(!audioContext){
+ audioContext=new Audio()
+ master=audioContext.createGain()
+ master.gain.value=0
+ master.connect(audioContext.destination);setGain()
+ }
+ if(audioContext.state!=='running')audioContext.resume().catch(()=>{})
+}
+function playCue(kind){
+ if(!prefs.sound||!prefs.volume)return
+ try{
+ prepareSound()
+ if(!master)return
+ const now=audioContext.currentTime+.008
+ for(const [delay,hz,end,duration,level] of cues[kind]){
+ const start=now+delay
+ const osc=audioContext.createOscillator(),env=audioContext.createGain()
+ osc.type='sine'
+ osc.frequency.setValueAtTime(hz,start)
+ osc.frequency.exponentialRampToValueAtTime(end,start+duration*.45)
+ env.gain.setValueAtTime(0,start)
+ env.gain.linearRampToValueAtTime(level,start+.006)
+ env.gain.exponentialRampToValueAtTime(.0001,start+duration)
+ osc.connect(env);env.connect(master)
+ osc.onended=()=>{osc.disconnect();env.disconnect()}
+ osc.start(start);osc.stop(start+duration+.01)
+ }
+ }catch{ $('#soundInfo').textContent='この環境では効果音を再生できません。' }
+}
+const volume=$('#volume'),sound=$('#sound')
+function syncSound(){
+ sound.checked=prefs.sound
+ volume.value=prefs.volume
+ $('#percent').textContent=prefs.volume+'%'
+ volume.disabled=!prefs.sound
+ $('#listen').disabled=!prefs.sound||prefs.volume===0
+ setGain()
+}
+sound.onchange=()=>{prefs.sound=sound.checked;syncSound();persist();playCue('create')}
+volume.oninput=()=>{prefs.volume=Number(volume.value);syncSound()}
+volume.onchange=()=>{volume.oninput();persist();playCue('pin')}
+$('#listen').onclick=()=>playCue($('#sampleSE').value)
+syncSound()
+
 const notebook=lineIcon(notebookPath,'class="notebook" aria-hidden="true"','0 0 24 24',1.45)
-$('.bar strong').innerHTML=notebook+'Memo'
+$('.bar strong').innerHTML=notebook+'きみへのメモ'
 $('#status').insertAdjacentHTML('beforebegin',notebook)
 const sketches={
  all:'M5 4Q13 2 21 4L20 17 15 22 4 21ZM15 21v-5l5 1M8 8l9-1M8 12l6-.5M2 7v11',
@@ -864,7 +943,7 @@ body.addEventListener('click',e=>{
  const r=document.createRange();r.setStart(node,k);r.setEnd(node,k+1)
  const rect=r.getBoundingClientRect()
  if(e.clientX>=rect.left&&e.clientX<=rect.right){
- node.replaceData(k,1,node.data[k]==='☐'?'☑':'☐');update();break
+ const done=node.data[k]==='☐';node.replaceData(k,1,done?'☑':'☐');if(update()&&done)playCue('check');break
  }
  }
 })
@@ -911,7 +990,7 @@ function showPanel(settings){
  switchPage(true)
 }
 
-$('#version').textContent='Memo  v'+version
+$('#version').textContent='きみへのメモ  v'+version
 $('#settings').onclick=()=>{
  $('#stats').textContent='メモ '+notes.length+'件（ゴミ箱を含む） · 保存データ '+new Blob([localStorage.getItem(key)||'']).size+' B · 拡張 API v1'
  $('#result').textContent='';showPanel(true)
@@ -925,7 +1004,7 @@ function feed(history){
  $('#info').classList.toggle('active',!history);$('#history').classList.toggle('active',history)
  const box=$('#feed');box.replaceChildren()
  if(!history){
- box.innerHTML='<h3>Memo v'+version+' をリリースしました</h3><button class="active">更新内容を見る <i></i></button><h3>使い方のヒント</h3><p>編集画面で「目印」を選ぶと、一覧に絵柄が表示されます。「本文に挿入」ではカーソルの位置に絵柄を入れられます。</p>'
+ box.innerHTML='<h3>きみへのメモ v'+version+' をリリースしました</h3><button class="active">更新内容を見る <i></i></button><h3>使い方のヒント</h3><p>編集画面で「目印」を選ぶと、一覧に絵柄が表示されます。「本文に挿入」ではカーソルの位置に絵柄を入れられます。</p>'
  box.querySelector('i').outerHTML=icon('arrow');box.querySelector('button').onclick=()=>feed(true)
  const promo=document.createElement('button')
  promo.innerHTML=drawing(46)+'冬の第1弾「モノの雪あそび」を見る'
@@ -1014,12 +1093,12 @@ function syncNavigation(){
 }
 const prefKey='mono.preferences'
 function snapshot(){
- return {app:'Mono Memo',schema:1,version,created:new Date().toISOString(),notes,preferences:prefs}
+ return {app:'きみへのメモ',schema:1,version,created:new Date().toISOString(),notes,preferences:prefs}
 }
 $('#download').onclick=()=>{
  const file=new Blob([JSON.stringify(snapshot())],{type:'application/json'})
  const link=document.createElement('a')
- link.href=URL.createObjectURL(file);link.download='mono-memo-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+ link.href=URL.createObjectURL(file);link.download='きみへのメモ-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
  $('#backupStatus').textContent='保存を開始しました。ゴミ箱を含む '+notes.length+' 件のメモと設定が入っています。'
 }
@@ -1027,8 +1106,10 @@ function checkBackup(data){
  function check(ok){if(!ok)throw Error('形式が正しくないか、このバージョンに対応していません。')}
  const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)
  const graphic=i=>Number.isInteger(i)&&i>=0&&i<art.length
- check(data?.app==='Mono Memo'&&data.schema===1&&Array.isArray(data.notes)&&record(data.preferences)&&Number.isFinite(Date.parse(data.created)))
+ check(['きみへのメモ','Mono Memo'].includes(data?.app)&&data.schema===1&&Array.isArray(data.notes)&&record(data.preferences)&&Number.isFinite(Date.parse(data.created)))
  const p=data.preferences
+ check(p.sound===undefined||typeof p.sound==='boolean')
+ check(p.volume===undefined||(Number.isInteger(p.volume)&&p.volume>=0&&p.volume<=100))
  check(p.swipeDelete===undefined||['trash','permanent'].includes(p.swipeDelete))
  check(validTabs(p.tabs)&&Array.isArray(p.installed)&&p.installed.every(k=>typeof k==='string'))
  for(const k of ['paper','accent','leading','layout','pattern','size','sort'])check([...$('#'+k).options].some(o=>o.value===p[k]))
