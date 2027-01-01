@@ -181,15 +181,63 @@ body[data-compact=true] section:not(.list) h2{margin-bottom:6px}
 [data-accent=yellow] ::selection{background:#ffeb91;color:#111}
 [data-accent=yellow] article:hover{box-shadow:3px 5px 0 var(--sun)}
 [data-accent=yellow] :focus-visible{outline:2px solid #a27400;outline-offset:2px}
+
+#menu{border:1px solid #aaa}
+#jump,#welcome{width:min(440px,94vw)}
+#jump button{justify-content:start;width:100%;padding:12px}
+#jump button svg{width:28px;height:25px}
+#jump .row button{width:auto;margin-left:auto}
+#welcome{text-align:center}
+#welcome h2,#jump h2{margin:0}
+#welcome p{display:block;margin:12px auto;font-size:13px}
+#welcome label{width:100%;justify-content:space-between;color:inherit;margin:9px 0;height:52px}
+#welcome button{width:100%;margin-top:10px}
+#welcome .drawing{width:125px;height:92px}
+#preferences details{scroll-margin-top:16px;padding-bottom:10px}
+#tabRows>div,.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tabRows>div{border-bottom:1px dashed #ccc;flex-wrap:nowrap}
+#tabRows label{flex:1;min-width:0;border:none;padding-inline:0}
+#tabRows label svg{width:24px;height:23px}
+#tabRows button{border:1px solid #ccc;padding:6px}
+button:disabled,input:disabled{opacity:.35;cursor:default}
+.actions{margin:14px 0}
+.actions button:not(.black){border:1px solid #aaa}
+#snowArt{display:grid;grid-template-columns:repeat(6,1fr);margin:16px 0;background:#edf4f7;padding:15px 0;border-radius:18px}
+#snowArt svg{width:100%;height:auto}
+body.snow header{background:radial-gradient(circle,#bed4e0 1px,transparent 1.6px) 0 0/26px 26px,linear-gradient(#e9f4fa, var(--paper))}
+body.snow .bar label{background:var(--paper)}
+body.snow article{background:linear-gradient(170deg,var(--paper) 65%,#e3f2fa)}
+body.snow .board h1:before{content:"❄";margin-right:8px}
+#backupStatus,#welcomeStatus{white-space:pre-line;font-size:13px}
+@media(max-width:840px){body nav,body.iconsOnly nav{max-width:calc(var(--tabs)*86px + 18px)}#snowArt{grid-template-columns:repeat(3,1fr)}}
+#tabRows label{justify-content:flex-start}
+#tabRows label input{margin-left:auto}
+#jump button{min-height:43px}
+#jump .row{justify-content:space-between}
+#jump{max-height:88dvh}
+@media(max-width:380px){#tabRows label{gap:4px;font-size:12px}#tabRows>div{gap:3px}#tabRows label svg{display:none}}
 </style>
 <header><div class="bar"><strong><i data-i="note"></i>Memo</strong>
-<label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button></div></header>
+<label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button><button id="menu" title="すべてのメニュー" aria-label="すべてのメニュー"><i data-i="list"></i></button></div></header>
 <main><nav><button data-filter="all"><i data-i="note"></i>すべてのメモ</button><button data-filter="pin"><i data-i="pin"></i>ピン留め</button><button data-filter="bin"><i data-i="bin"></i>ゴミ箱</button><button id="bell" title="お知らせ" aria-label="お知らせ"><i data-i="bell"></i>お知らせ</button><button id="settings" title="設定" aria-label="設定"><i data-i="settings"></i>設定</button></nav><div class="board"><div class="row"><h1></h1><div class="tools"><button title="グリッド表示" id="grid"><i data-i="grid"></i></button><button title="リスト表示" id="list"><i data-i="list"></i></button></div></div><section></section></div></main>
 <dialog><div class="row"><span id="status"></span><button id="fix" title="ピン留め"><i data-i="pin"></i></button><button title="閉じる" id="closeBtn"><i data-i="close"></i></button></div>
 <input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="actions"><button id="mark"></button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="extras"></div><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
 <div hidden id="panel" aria-labelledby="panelTitle">
 <div class="row"><h2 id="panelTitle"></h2></div>
 <div id="preferences">
+<details id="backup"><summary data-art="7">バックアップと復元</summary>
+<p>メモ、ゴミ箱、書式、設定、受け取った絵柄、拡張機能の状態をまとめて保存します。JSON ファイルは暗号化されないため、安全な場所に保管してください。</p>
+<div class="actions"><button id="download" class="black">端末に保存</button><button id="restore">ファイルから復元</button></div>
+<p id="backupStatus" role="status"></p></details>
+<details id="customTabs"><summary data-art="24">タブバーの編集</summary>
+<p>1〜5個を選び、矢印で並べ替えます。非表示にした項目も右上のメニューから開けます。</p>
+<small id="tabCount"></small><div id="tabRows"></div></details>
+<details id="season"><summary data-art="46">季節のイラスト · 冬</summary>
+<h3>第1弾　モノの雪あそび</h3>
+<p>公式マスコットの猫「モノ」と過ごす冬。6点の絵柄を目印と本文に追加できます。</p>
+<div id="snowArt"></div><button class="black" id="claim">冬のセットを受け取る</button>
+<label id="themeRow" hidden>冬のテーマを使う<input type="checkbox" id="winter"></label>
+<small>初回配布は v1.5 シリーズと毎年12〜2月。受け取った絵柄はいつでも使えます。</small></details>
 <details open><summary data-art="36">見た目とレイアウト</summary>
 <label>用紙の色<select id="paper"><option value="white">白</option><option value="cream">生成り</option><option value="mist">薄墨</option></select></label>
 <label>タブをアイコンのみで表示<input type="checkbox" id="iconsOnly"></label>
@@ -219,6 +267,16 @@ body[data-compact=true] section:not(.list) h2{margin-bottom:6px}
 </div>
 <div id="news"><div class="tabs"><button id="info">お知らせ</button><button id="history">リリースノート</button></div><div id="feed"></div></div>
 </div>
+<dialog id="jump" aria-label="すべてのメニュー"><div class="row"><h2>メニュー</h2><button title="閉じる"><i data-i="close"></i></button></div></dialog>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+<div id="mascot"></div><h2 id="welcomeTitle">Mono Memo へようこそ</h2>
+<p>公式マスコットの猫、モノです。<br>まずは自分好みのノートにしよう。</p>
+<label>アクセント<select id="firstColor"><option value="mono">ブラック</option><option value="yellow">イエロー</option></select></label>
+<label>タブ表示<select id="firstTabs"><option value="full">名前とアイコン</option><option value="short">アイコンのみ</option></select></label>
+<label id="firstSeason">季節のテーマ<select id="firstWinter"><option value="off">通常</option><option value="on">冬のセットを受け取る</option></select></label>
+<p>データはこのブラウザに保存されます。設定からバックアップできます。</p>
+<button class="black" id="start">この設定で始める</button><button id="firstRestore">バックアップから復元</button><div id="welcomeStatus" role="status"></div></dialog>
+<input type="file" accept=".json,application/json" id="file" hidden>
 <script>
 const $=s=>document.querySelector(s)
 const paths={bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2V1',settings:'M9 3l1-2h4l1 3 3 1 3 1 1 4-2 2 2 3-2 4-3-1-2 2-1 2h-4l-1-3-3-1-3 1-2-4 2-3-2-2 2-4 3 1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',plus:'M12 4v16M4 12h16',note:'M4 3h16v13l-5 5H4zM15 21v-5h5M8 8h8M8 12h5',pin:'M14 3l7 7-3 1-4 5v4L4 10h4l5-4zM9 15l-6 6',bin:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12',close:'M5 5l14 14M5 19L19 5'}
@@ -302,7 +360,16 @@ const extraArt=[
 ['位置情報','M54 71Q7 22 44 9C73-1 99 28 54 71ZM64 30a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
 ]
 for(const [name,path] of extraArt){names.push(name);art.push(path)}
-const illustrated=i=>i<9||(i>=30&&i<40)
+const snowSet=[
+ ['雪だるま','M29 69Q17 54 39 40C19 10 90 7 69 40Q91 53 79 69ZM37 40q18 6 34 0M43 30v2m19-2v2M52 33l7 2-7 1zM54 51v2m0 7v2M33 51L14 36m9 7-1-11M75 51l20-16m-9 8 2-12M34 22l39-4M40 21l2-15 19-2 5 14'],
+ ['冬のモノ','M24 41L20 14 39 25Q52 21 68 25L87 14 82 42Q89 65 53 65T24 41M38 39v4m29-4v4M49 47l4 3 4-3zM53 50q-6 7-10 2m10-2q6 7 10 2M26 47l-15-4m15 9-16 2m70-7 16-4m-15 9 16 2M27 58q25 9 53 0l-2 10q-25 8-51-1zM38 62v8m10-6v8m11-8v8m10-10v8M32 20Q52-4 76 20M48 9a6 5 0 1 1 12 0'],
+ ['雪の結晶','M54 4v70M23 22l62 34M23 56l62-34M44 11l10 10 10-10M44 67l10-10 10 10M24 34l15-3-5-15M74 62l-5-15 15-3M24 44l15 3-5 15M74 16l-5 15 15 3'],
+ ['ミトン','M45 69Q19 55 26 21C30 1 62 6 61 23l2 13q19-22 21-6 2 10-17 28l-22 11M39 64l27-12 5 11-27 12zM45 62l4 10m3-14 5 11m2-14 5 11M37 34l17-7m-12-5 7 17M35 27l21 7m-15 5 9-18'],
+ ['雪の山小屋','M10 65q36-6 85 0M29 61V38l24-19 24 20v23M20 40l33-29 34 29-7 3-27-23-27 23zM66 21V11h9v18M39 61V43h13v18M59 41h12v12H59zM65 41v12M59 47h12M15 14v8m-4-4h8M89 7v10m-5-5h10M10 72q40-3 80 0'],
+ ['ニット帽','M23 51Q24 16 54 16T85 51M20 51q35-5 68 0v15q-33-5-68 0zM45 15a9 7 0 1 1 18 0M37 49q0-24 13-32M71 49q0-24-13-32M54 17v31M29 54v8m10-9v8m10-9v8m10-8v8m10-7v8m10-7v8']
+]
+for(const [name,path] of snowSet){names.push(name);art.push(path)}
+const illustrated=i=>i>=45||i<9||(i>=30&&i<40)
 function drawing(i,cls){
  const attrs='class="'+(cls||(illustrated(i)?'drawing':'symbol'))+'" aria-label="'+names[i]+'"'
  if(i===14||i===40)return lineIcon(paths[i===14?'arrow':'search'],attrs)
@@ -325,11 +392,12 @@ const samples=[
 const key='mono.memo.v1',dialog=$('dialog'),body=$('#editor'),title=$('#heading'),query=$('#query'),area=$('section')
 let notes=JSON.parse(localStorage.getItem(key))??[],filter='all',current
 const migration='mono.samplesRemoved.v1'
+const firstVisit=localStorage.getItem('mono.preferences')===null&&localStorage.getItem(key)===null&&localStorage.getItem(migration)!=='1'
 if(!localStorage.getItem(migration)){
  const kept=notes.filter(n=>!samples.some(([t,b],i)=>n.t===t&&n.b===b&&n.i===i&&!n.parts))
  if(kept.length!==notes.length)localStorage.setItem(key,JSON.stringify(kept))
  notes=kept
- localStorage.setItem(migration,'1')
+ localStorage.setItem(migration,firstVisit?'pending':'1')
 }
 function save(){
  try{localStorage.setItem(key,JSON.stringify(notes));$('#status').textContent='保存済み';return true}
@@ -443,6 +511,7 @@ function choose(button){
  remember();resetPicker();if(open)return
  button.classList.add('active')
  const groups=[['追加イラスト',30,40],['追加アイコン',40,45],['イラスト',0,9],['アイコン',9,30]]
+ if(prefs.snowPack)groups.unshift(['モノの雪あそび',45,51])
  for(const [label,start,end] of groups){
  const caption=document.createElement('b')
  caption.textContent=label+' · '+(end-start)+'種類'
@@ -545,9 +614,10 @@ document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{filter=el
 function view(list){area.classList.toggle('list',list);$('#list').classList.toggle('active',list);$('#grid').classList.toggle('active',!list)}
 for(const k of ['grid','list'])$('#'+k).onclick=()=>{prefs.layout=$('#layout').value=k;persist()}
 // Release history is newest first. Run node release.mjs for every update.
-const releases = [{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
+const releases = [{"version":"1.5.0","changes":["メモ・ゴミ箱・設定をまとめて端末に保存し、JSONから復元できるようにしました","猫のモノが公式マスコットに。季節限定の冬テーマと6種類のイラストを配布","タブを8候補から1〜5個選び、好きな順に配置できるようにしました","初回起動時の設定とバックアップの読み込みを追加"]},{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
 const version=releases[0].version
-const prefs={paper:'white',iconsOnly:false,accent:'mono',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
+const baseTabs=['all','pin','bin','bell','settings']
+const prefs={tabs:[...baseTabs],snowPack:false,winter:false,paper:'white',iconsOnly:false,accent:'mono',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
 const notebook=lineIcon(notebookPath,'class="notebook" aria-hidden="true"','0 0 24 24',1.45)
 $('.bar strong').innerHTML=notebook+'Memo'
 $('#status').insertAdjacentHTML('beforebegin',notebook)
@@ -646,6 +716,11 @@ body.addEventListener('click',e=>{
 })
 body.addEventListener('input',counter)
 function apply(){
+ syncNavigation()
+ document.body.classList.toggle('snow',prefs.winter)
+ $('#claim').hidden=prefs.snowPack||!available
+ $('#themeRow').hidden=!prefs.snowPack
+ $('#winter').checked=prefs.winter
  const root=document.documentElement.style
  root.setProperty('--paper',({white:'#fff',cream:'#fffaf0',mist:'#f4f5f5'})[prefs.paper])
  document.body.dataset.accent=prefs.accent
@@ -697,7 +772,10 @@ function feed(history){
  const box=$('#feed');box.replaceChildren()
  if(!history){
  box.innerHTML='<h3>Memo v'+version+' をリリースしました</h3><button class="active">更新内容を見る <i></i></button><h3>使い方のヒント</h3><p>編集画面で「目印」を選ぶと、一覧に絵柄が表示されます。「本文に挿入」ではカーソルの位置に絵柄を入れられます。</p>'
- box.querySelector('i').outerHTML=icon('arrow');box.querySelector('button').onclick=()=>feed(true);return
+ box.querySelector('i').outerHTML=icon('arrow');box.querySelector('button').onclick=()=>feed(true)
+ const promo=document.createElement('button')
+ promo.innerHTML=drawing(46)+'冬の第1弾「モノの雪あそび」を見る'
+ promo.onclick=()=>openSetting('season');box.append(promo);return
  }
  releases.forEach(({version,changes},i)=>{
  const d=document.createElement('details'),summary=document.createElement('summary'),ul=document.createElement('ul')
@@ -708,5 +786,145 @@ function feed(history){
 }
 $('#info').onclick=()=>feed(false);$('#history').onclick=()=>feed(true)
 $('#bell').onclick=()=>{feed(false);showPanel(false);prefs.read=version;persist()}
-view(false);apply()
+const available=version.startsWith('1.5.')||[11,0,1].includes(new Date().getMonth())
+const welcome=$('#welcome'),jump=$('#jump')
+$('#mascot').innerHTML=drawing(6)
+$('#snowArt').innerHTML=snowSet.map((_,i)=>drawing(45+i)).join('')
+$('#firstSeason').hidden=!available
+function receive(){
+ prefs.snowPack=true;prefs.winter=true
+}
+$('#claim').onclick=()=>{if(available){receive();persist()}}
+$('#winter').onchange=e=>{prefs.winter=e.target.checked;persist()}
+welcome.oncancel=e=>e.preventDefault()
+$('#start').onclick=()=>{
+ prefs.iconsOnly=$('#firstTabs').value==='short'
+ prefs.accent=$('#firstColor').value
+ if(available&&$('#firstWinter').value==='on')receive()
+ persist();localStorage.setItem(migration,'1')
+ $('#iconsOnly').checked=prefs.iconsOnly;$('#accent').value=prefs.accent
+ welcome.close()
+}
+const tabs=new Map([...document.querySelectorAll('nav button')].map(b=>[b.dataset.filter||b.id,b]))
+function openSetting(id){
+ $('#settings').click()
+ const group=$('#'+id)
+ group.open=true;group.scrollIntoView({block:'start'})
+}
+for(const [id,label,svg,run] of [
+ ['new','新規メモ',icon('plus'),()=>$('#add').click()],
+ ['save','保存・復元',drawing(7),()=>openSetting('backup')],
+ ['snow','冬の絵柄',drawing(47),()=>openSetting('season')]
+]){
+ const b=document.createElement('button')
+ b.title=label;b.setAttribute('aria-label',label);b.innerHTML=svg+label;b.onclick=run
+ tabs.set(id,b);$('nav').append(b)
+}
+$('#menu').onclick=()=>jump.showModal()
+$('#jump button').onclick=()=>jump.close()
+for(const b of tabs.values()){
+ const item=document.createElement('button')
+ item.innerHTML=b.innerHTML
+ item.onclick=()=>{jump.close();b.click()}
+ jump.append(item)
+}
+function validTabs(ids){
+ return Array.isArray(ids)&&ids.length>=1&&ids.length<=5&&new Set(ids).size===ids.length&&ids.every(id=>tabs.has(id))
+}
+function syncNavigation(){
+ const ids=prefs.tabs,rows=$('#tabRows')
+ rows.replaceChildren()
+ $('#tabCount').textContent=ids.length+' / 5 個を表示中'
+ $('nav').style.setProperty('--tabs',ids.length)
+ for(const id of [...new Set([...ids,...tabs.keys()])]){
+ const b=tabs.get(id),i=ids.indexOf(id)
+ b.hidden=i<0
+ if(i>=0)b.style.order=i
+ const row=document.createElement('div'),label=document.createElement('label'),toggle=document.createElement('input')
+ label.innerHTML=b.innerHTML;toggle.type='checkbox';toggle.checked=i>=0
+ toggle.disabled=i<0?ids.length===5:ids.length===1
+ toggle.onchange=()=>{
+ const next=i<0?[...ids,id]:ids.filter(k=>k!==id)
+ if(validTabs(next)){prefs.tabs=next;persist()}
+ }
+ label.append(toggle);row.append(label)
+ if(i>=0)for(const delta of [-1,1]){
+ const move=document.createElement('button'),j=i+delta
+ move.textContent=delta<0?'↑':'↓';move.title=b.title+(delta<0?'を前へ':'を後ろへ')
+ move.disabled=j<0||j>=ids.length
+ move.onclick=()=>{[ids[i],ids[j]]=[ids[j],ids[i]];persist()}
+ row.append(move)
+ }
+ rows.append(row)
+ }
+}
+const prefKey='mono.preferences'
+function snapshot(){
+ return {app:'Mono Memo',schema:1,version,created:new Date().toISOString(),notes,preferences:prefs}
+}
+$('#download').onclick=()=>{
+ const file=new Blob([JSON.stringify(snapshot())],{type:'application/json'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(file);link.download='mono-memo-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ $('#backupStatus').textContent='保存を開始しました。ゴミ箱を含む '+notes.length+' 件のメモと設定が入っています。'
+}
+function checkBackup(data){
+ function check(ok){if(!ok)throw Error('形式が正しくないか、このバージョンに対応していません。')}
+ const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)
+ const graphic=i=>Number.isInteger(i)&&i>=0&&i<art.length
+ check(data?.app==='Mono Memo'&&data.schema===1&&Array.isArray(data.notes)&&record(data.preferences)&&Number.isFinite(Date.parse(data.created)))
+ const p=data.preferences
+ check(validTabs(p.tabs)&&Array.isArray(p.installed)&&p.installed.every(k=>typeof k==='string'))
+ for(const k of ['paper','accent','leading','layout','pattern','size','sort'])check([...$('#'+k).options].some(o=>o.value===p[k]))
+ for(const k of ['iconsOnly','compact','dates','badge','dev','markdown','colors','weight','snowPack','winter'])check(typeof p[k]==='boolean')
+ check(!p.winter||p.snowPack)
+ check(!Object.hasOwn(p,'__proto__'))
+ for(const n of data.notes){
+ check(record(n)&&typeof n.t==='string'&&typeof n.b==='string'&&Number.isFinite(n.time)&&typeof n.p==='boolean'&&(n.bin===undefined||typeof n.bin==='boolean')&&(n.i==null||graphic(n.i)))
+ if(n.parts!==undefined)check(Array.isArray(n.parts)&&n.parts.every(v=>typeof v==='string'||graphic(v)))
+ if(n.styles!==undefined){
+ check(record(n.styles))
+ for(const [index,style] of Object.entries(n.styles)){
+ check(/^\d+$/.test(index)&&typeof n.parts?.[index]==='string'&&record(style)&&typeof style.bold==='boolean'&&typeof style.color==='string')
+ }
+ }
+ }
+ return data
+}
+function replaceData(data){
+ const before=[key,prefKey,migration].map(k=>[k,localStorage.getItem(k)])
+ try{
+ localStorage.setItem(key,JSON.stringify(data.notes))
+ localStorage.setItem(prefKey,JSON.stringify(data.preferences))
+ localStorage.setItem(migration,'1')
+ }catch(e){
+ for(const [k,v] of before.reverse())if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)
+ throw Error('保存容量を確認してください。復元を取り消しました。')
+ }
+}
+$('#restore').onclick=$('#firstRestore').onclick=()=>{
+ const file=$('#file')
+ ;(welcome.open?welcome:document.body).append(file)
+ file.click()
+}
+$('#file').onchange=async e=>{
+ const file=e.target.files[0],status=welcome.open?$('#welcomeStatus'):$('#backupStatus')
+ if(!file)return
+ e.target.value=''
+ try{
+ if(file.size>32*1024*1024)throw Error('32 MB を超えるファイルは読み込めません。')
+ const data=checkBackup(JSON.parse(await file.text()))
+ const trash=data.notes.filter(n=>n.bin).length
+ if(!confirm(new Date(data.created).toLocaleString('ja-JP')+' のバックアップ\nメモ '+(data.notes.length-trash)+' 件、ゴミ箱 '+trash+' 件と設定を復元します。\n現在の '+notes.length+' 件と設定をすべて置き換えます。必要なら先に端末に保存してください。続けますか？')){
+ status.textContent='復元をキャンセルしました。';return
+ }
+ replaceData(data)
+ alert('復元しました。アプリを再読み込みします。')
+ location.reload()
+ }catch(err){status.textContent=err instanceof SyntaxError?'JSON ファイルを読み取れませんでした。':err.message}
+}
+apply()
+if(firstVisit)welcome.showModal()
+
 </script></html>
