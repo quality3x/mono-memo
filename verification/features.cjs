@@ -13,8 +13,8 @@ else{await p.evaluate(()=>receive());assert(!await p.evaluate(()=>prefs.snowPack
 // Existing user's ownership must survive regardless of month.
 await p.evaluate(()=>{const old=JSON.parse(localStorage.getItem('mono.preferences'));old.snowPack=true;delete old.uiSize;localStorage.setItem('mono.preferences',JSON.stringify(old))});await p.reload();
 assert(await p.evaluate(()=>prefs.snowPack&&prefs.uiSize==='14'));
-await p.click('#add');await p.fill('#heading','テスト');await p.click('#mark');assert.equal(await p.locator('#palette button[title="モノの昼寝"]').count(),1);assert(await p.locator('#palette b').allTextContents().then(a=>a.some(x=>x.includes('雪あそび'))));
-await p.locator('#palette button').first().click();await p.click('#insert');await p.locator('#palette button[title="旅のかばん"]').click();await p.click('#done');
+await p.click('#add');await p.fill('#heading','テスト');await p.locator('#insertMenu').evaluate(e=>e.open=true);await p.click('#mark');assert.equal(await p.locator('#palette button[title="モノの昼寝"]').count(),1);assert(await p.locator('#palette b').allTextContents().then(a=>a.some(x=>x.includes('雪あそび'))));
+await p.locator('#palette button').first().click();await p.locator('#insertMenu').evaluate(e=>e.open=true);await p.click('#insert');await p.locator('#palette button[title="旅のかばん"]').click();await p.click('#done');
 assert(await p.evaluate(()=>notes[0].parts.some(x=>x===60)));
 const snap=await p.evaluate(()=>JSON.stringify(snapshot()));
 await p.evaluate(()=>{prefs.snowPack=false;persist()});
