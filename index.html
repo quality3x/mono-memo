@@ -88,27 +88,99 @@ nav [data-filter=all]:after{content:"メモ";font-size:clamp(10px,2.8vw,12px);ma
 #actions button[hidden]{display:none}
 #preview h1{font-size:1.55em}
 #paint{border-bottom:3px solid #2455bc}
+
+/* Pen and paper */
+:root{--paper:#fff;--ink:#20201e;--rule:#deded9}
+body,dialog,#panel label,select,#palette b{background:var(--paper);color:var(--ink)}
+.bar strong{font:italic bold 31px Georgia,serif;letter-spacing:-1.6px}
+.bar strong svg{width:54px;height:45px;transform:rotate(-8deg)}
+header{border-bottom:1px dashed #bcbcb5}
+.black,nav .active,#panel .active{background:var(--ink);border-radius:14px 10px 15px 11px;color:white}
+.black:hover{transform:translateY(-1px)}
+.bar label{background:transparent;border:1px solid #ccc;border-radius:18px 13px 17px 14px}
+nav button>svg{width:24px;height:24px}
+h1,#panelTitle{position:relative;width:fit-content}
+h1:after,#panelTitle:after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:4px;border-top:2px solid;border-radius:50%;transform:rotate(-2deg)}
+#preview h1:after{display:none}
+article,dialog,#store>div{border:1.4px solid #373732;border-radius:16px 11px 17px 12px;box-shadow:2px 3px 0 #222}
+article:nth-child(even){border-radius:10px 16px 12px 18px}
+article:hover{transform:translateY(-2px);box-shadow:3px 5px 0 #222}
+article p,#editor,#preview,article h2,#heading{font-family:var(--font)}
+#editor,#preview{line-height:var(--leading)}
+body[data-pattern=lines] #editor{background:repeating-linear-gradient(transparent 0 calc(1lh - 1px),#aaa5 calc(1lh - 1px) 1lh) 0 10px}
+body[data-pattern=dots] #editor{background-image:radial-gradient(#9995 .85px,transparent 1px);background-size:17px 17px}
+body[data-compact=true] section:not(.list) article{height:186px;padding:19px}
+body[data-compact=true] section:not(.list) p{-webkit-line-clamp:2}
+body[data-compact=true] section:not(.list) .art{height:62px}
+body[data-dates=false] footer{display:none}
+aside{padding:clamp(36px,9vh,110px) 0;color:#555}
+aside h2{margin:14px 0 8px;color:#191918;font-size:21px}
+aside .black{margin:22px auto 0}
+aside svg{display:inline-block;margin:0;width:90px;height:75px}
+aside .black svg{width:19px;height:19px}
+aside .scene{width:min(310px,90%);height:auto;color:#181818}
+#panel{width:min(760px,100%)}
+#panel summary{display:flex;align-items:center;gap:13px;font-size:16px;list-style:none}
+#panel summary:after{content:'＋';margin-left:auto}
+#panel details[open]>summary:after{content:'−'}
+#panel summary svg{width:50px;height:40px}
+#panel details{border-bottom:1px dashed #bbb}
+#panel label{padding:9px 12px}
+#panel input[type=checkbox]{appearance:none;width:38px;height:23px;border:1px solid;border-radius:16px;padding:3px;cursor:pointer;flex:none}
+#panel input[type=checkbox]:before{content:'';display:block;background:#222;width:15px;height:15px;border-radius:50%}
+#panel input:checked{background:#222}
+#panel input:checked:before{background:white;transform:translateX(15px)}
+#store{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:18px 4px 30px}
+#store>div{padding:14px}
+#store label{border:0;padding:0;font-weight:bold;justify-content:start}
+#store label input{margin-left:auto}
+#store small{line-height:1.6}
+#extras{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0}
+#extras:empty{display:none}
+#extras button{border:1px dashed #aaa;font-size:12px;padding:6px 9px}
+#extras svg{width:24px;height:21px}
+dialog.wide{width:94vw}dialog.wide #editor{height:61dvh}
+#count{overflow-wrap:anywhere}
+@media(max-width:840px){nav{border:1.4px solid #222;box-shadow:1px 3px 0 #222;background:var(--paper)}nav .active{border-radius:24px}nav button>svg{width:21px;height:21px}}
+.pageArt{width:65px;height:56px}
+#feed{padding:16px 0}
+#feed details{padding:0 10px}
+#panel #feed summary{font-family:Georgia,serif;font-size:20px}
+#version{padding-bottom:18px}
+@media(max-width:420px){#actions button{padding:7px;font-size:12px}#extras{max-height:110px;overflow:auto}.bar strong svg{width:41px}}
 </style>
 <header><div class="bar"><strong><i data-i="note"></i>Memo</strong>
 <label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button></div></header>
 <main><nav><button data-filter="all"><i data-i="note"></i>すべてのメモ</button><button data-filter="pin"><i data-i="pin"></i>ピン留め</button><button data-filter="bin"><i data-i="bin"></i>ゴミ箱</button><button id="bell" title="お知らせ" aria-label="お知らせ"><i data-i="bell"></i>お知らせ</button><button id="settings" title="設定" aria-label="設定"><i data-i="settings"></i>設定</button></nav><div class="board"><div class="row"><h1></h1><div class="tools"><button title="グリッド表示" id="grid"><i data-i="grid"></i></button><button title="リスト表示" id="list"><i data-i="list"></i></button></div></div><section></section></div></main>
 <dialog><div class="row"><span id="status"></span><button id="fix" title="ピン留め"><i data-i="pin"></i></button><button title="閉じる" id="closeBtn"><i data-i="close"></i></button></div>
-<input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="actions"><button id="mark"></button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
+<input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="actions"><button id="mark"></button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="extras"></div><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
 <div hidden id="panel" aria-labelledby="panelTitle">
 <div class="row"><h2 id="panelTitle"></h2><button id="dismiss" title="閉じる"><i data-i="close"></i></button></div>
 <div id="preferences">
+<details open><summary data-art="36">見た目とレイアウト</summary>
+<label>用紙の色<select id="paper"><option value="white">白</option><option value="cream">生成り</option><option value="mist">薄墨</option></select></label>
+<label>本文の書体<select id="font"><option value="sans-serif">ゴシック</option><option value="serif">明朝</option><option value="monospace">等幅</option></select></label>
+<label>行間<select id="leading"><option>1.5</option><option>1.9</option><option>2.3</option></select></label>
+<label>編集画面の背景<select id="pattern"><option value="plain">無地</option><option value="lines">横罫</option><option value="dots">ドット</option></select></label>
+<label>一覧の表示<select id="layout"><option value="grid">カード</option><option value="list">リスト</option></select></label>
+<label>カードをコンパクトに表示<input type="checkbox" id="compact"></label>
+<label>更新日を表示<input type="checkbox" id="dates"></label>
 <label>本文の文字サイズ<select id="size"><option value="14">小</option><option value="16">標準</option><option value="20">大</option><option value="24">特大</option></select></label>
 <label>メモの並び順<select id="sort"><option value="new">更新が新しい順</option><option value="old">更新が古い順</option><option value="name">タイトル順</option></select></label>
 <label>お知らせの未読マーク<input type="checkbox" id="badge"></label>
-<details><summary>開発者機能</summary>
-<label>開発者モード<input type="checkbox" id="dev"></label>
-<div id="diagnostics" hidden><label>Markdown プレビュー<input id="markdown" type="checkbox"></label>
+</details>
+<details><summary data-art="3">編集ツール</summary>
+<label>文字数カウンター<input type="checkbox" id="trial"></label><label>Markdown プレビュー<input id="markdown" type="checkbox"></label>
 <label>文字色<input id="colors" type="checkbox"></label>
 <label>太字<input id="weight" type="checkbox"></label>
-<small>本文を選択して書式を適用できます。Markdown は見出し、箇条書き、引用、太字、斜体、コードに対応します。</small><p id="stats"></p>
+<small>本文を選択して書式を適用できます。Markdown は見出し、箇条書き、引用、太字、斜体、コードに対応します。</small></details><details><summary data-art="7">保存容量とデータ診断</summary><p id="stats"></p>
 <button id="inspect" class="active">データの整合性を確認</button><p id="result" role="status"></p>
-<label>テスト拡張「文字数カウンター」<input type="checkbox" id="trial"></label>
-<small>端末内で動作する拡張機能です。ストアは準備中です。</small></div></details>
+</details>
+<details><summary data-art="2">開発者機能</summary>
+<label>開発者モード<input type="checkbox" id="dev"></label>
+<div id="diagnostics" hidden><h3>拡張機能ストア</h3>
+<p>すべて無料で、このブラウザ内で動作します。追加した機能は開発者モードを閉じても使えます。</p>
+<small id="enabled"></small><div id="store"></div></div></details>
 <small id="version"></small>
 </div>
 <div id="news"><div class="tabs"><button id="info">お知らせ</button><button id="history">リリースノート</button></div><div id="feed"></div></div>
@@ -217,6 +289,14 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify(notes));$('#status').textContent='保存済み';return true}
  catch{$('#status').textContent='保存できません。空き容量を確認してください';return false}
 }
+const scene=`<svg class="scene" viewBox="0 0 300 175" aria-hidden="true" style="stroke-width:2.2">
+<path d="M10 151q139 5 278-1M30 159l42 1m104 2 64-2M18 72q9 0 10-14 1 14 10 14-10 1-10 13-1-12-10-13M221 24v16m-8-8h16M55 40v11m-5-6h10"/>
+<g transform="translate(80 1) scale(1.26)"><path d="${art[6]}"/></g>
+<path fill="var(--paper)" d="M76 85Q108 72 150 91Q184 73 220 85l13 58q-42-6-83 6-39-12-85-6z"/>
+<path d="M76 86l-7 1-12 61q44-5 93 5 42-9 91-5l-14-60-7-2M150 92v56M91 103q23-3 44 4M89 113q18-3 46 4M88 123l29 1M166 109q20-7 41-6M166 119l25-5"/>
+<path fill="var(--paper)" d="M99 87q12-24 25 0Q112 109 99 87M176 87q11-24 24 0Q188 109 176 87"/>
+<path d="M110 90v6m7-6v5m68-5v6m7-6v5M94 51l-9-9m10 19-14-4M208 52l11-8"/>
+<g transform="translate(0 94) scale(.75)"><path d="${art[1]}"/></g><g transform="translate(226 89) scale(.78)"><path d="${art[38]}"/></g></svg>`
 function render(){
  $('h1').textContent=$('[data-filter="'+filter+'"]').textContent
  area.replaceChildren()
@@ -244,7 +324,12 @@ function render(){
  a.onclick=()=>edit(n)
  a.onkeydown=e=>{if(e.target===a&&e.key==='Enter')edit(n)}
  area.append(a)}
- if(!matches.length)area.innerHTML='<aside>'+icon(filter==='all'?'note':filter)+(query.value?'一致するメモがありません':filter==='bin'?'ゴミ箱は空です':filter==='pin'?'ピン留めしたメモはありません':'「新規メモ」から作成できます')+'</aside>'
+ if(!matches.length){
+ const empty=!query.value&&filter==='all'
+ const message=query.value?'一致するメモがありません':filter==='bin'?'ゴミ箱は空です':filter==='pin'?'ピン留めしたメモはありません':'最初のメモを書こう'
+ area.innerHTML='<aside>'+(empty?scene:drawing(query.value?40:filter==='bin'?7:24))+'<h2>'+message+'</h2>'+(empty?'思いついたことを、文字や絵で。<button class="black">'+icon('plus')+'メモを書く</button>':'')+'</aside>'
+ if(empty)$('aside button').onclick=()=>$('#add').click()
+ }
 }
 const palette=$('#palette'),mark=$('#mark'),insert=$('#insert')
 let caret
@@ -291,6 +376,7 @@ function remember(){
 document.addEventListener('selectionchange',remember)
 function put(node){
  body.focus()
+ if(caret&&!body.contains(caret.startContainer))caret=null
  const r=caret||document.createRange()
  if(!caret){r.selectNodeContents(body);r.collapse(false)}
  r.deleteContents();r.insertNode(node);r.setStartAfter(node);r.collapse(true)
@@ -373,18 +459,22 @@ function markdownPreview(){
  }
 }
 function mode(preview){
+ $('#extras').hidden=preview||!!current?.bin
  body.hidden=preview;$('#preview').hidden=!preview
- $('#md').hidden=!prefs.dev||!prefs.markdown
+ $('#md').hidden=!prefs.markdown
  $('#md').innerHTML=icon('md')+(preview?'編集に戻る':'プレビュー')
- $('#ink').hidden=$('#paint').hidden=preview||!prefs.dev||!prefs.colors
- $('#bold').hidden=preview||!prefs.dev||!prefs.weight
+ $('#ink').hidden=$('#paint').hidden=preview||!prefs.colors
+ $('#bold').hidden=preview||!prefs.weight
  insert.hidden=mark.hidden=preview
  if(preview){resetPicker();markdownPreview()}
 }
 $('#md').onclick=()=>mode(!body.hidden)
 function edit(n){
+ current=n
+ dialog.classList.remove('wide')
+ toolsForNote()
  mode(false)
- current=n;title.value=n.t;populate(body,n);caret=null;resetPicker();$("#actions").hidden=!!n.bin
+ title.value=n.t;populate(body,n);caret=null;resetPicker();$("#actions").hidden=!!n.bin
  title.readOnly=!!n.bin;body.contentEditable=n.bin?"false":"true"
  $('#status').textContent=n.bin?'ゴミ箱':notes.includes(n)?'保存済み':'自動保存'
  $('#fix').style.display=n.bin?'none':'flex'
@@ -405,37 +495,119 @@ $('#removeBtn').onclick=()=>{
 query.oninput=render
 document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{filter=el.dataset.filter;switchPage(false)})
 function view(list){area.classList.toggle('list',list);$('#list').classList.toggle('active',list);$('#grid').classList.toggle('active',!list)}
-$('#grid').onclick=()=>view(false);$('#list').onclick=()=>view(true)
+for(const k of ['grid','list'])$('#'+k).onclick=()=>{prefs.layout=$('#layout').value=k;persist()}
 // Release history is newest first. Run node release.mjs for every update.
-const releases = [{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
+const releases = [{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
 const version=releases[0].version
-const prefs={size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
-const catalog=[{id:'memo.counter',version:'1.0.0',api:1,permissions:['textLength'],run:length=>length+'文字'}]
-function installable(m){
- return catalog.includes(m)&&m.api===1&&m.permissions.every(p=>p==='textLength')&&typeof m.run==='function'
+const prefs={paper:'white',font:'sans-serif',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
+$('.bar strong').innerHTML=drawing(6)+'Memo'
+const sketches={
+ all:'M5 4Q13 2 21 4L20 17 15 22 4 21ZM15 21v-5l5 1M8 8l9-1M8 12l6-.5M2 7v11',
+ pin:'M13 3l8 7-3 1-4 5v4L4 11l4-1 5-4zM9 15l-6 7M12 8l4 4',
+ bin:'M4 7l16-1M9 6l1-3h5l1 3M6 9l2 12 10-1 1-12M10 10l1 7M15 10v6',
+ bell:'M3 18Q6 16 6 10C6 2 17 1 18 10L21 16Q13 19 3 18M10 20q3 4 5 0M11 4V2',
+ settings:'M3 6l5-1m4 0 9-1M3 13l10-1m4 0 4-1M3 20l4-1m4 0 10-1M12 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+}
+for(const b of document.querySelectorAll('nav button')){
+ b.querySelector('svg').outerHTML=lineIcon(sketches[b.dataset.filter||b.id],'aria-hidden="true"','0 0 24 24',1.55)
+}
+$('#panelTitle').parentElement.insertAdjacentHTML('afterbegin',drawing(32,'pageArt'))
+document.querySelectorAll('[data-art]').forEach(el=>el.insertAdjacentHTML('afterbegin',drawing(+el.dataset.art)))
+const enabled=id=>prefs.installed.includes(id)
+const write=text=>put(document.createTextNode(text))
+function exportText(){
+ const a=document.createElement('a')
+ a.download=(title.value||'メモ')+'.txt'
+ a.href=URL.createObjectURL(new Blob([title.value+'\n\n'+current.b],{type:'text/plain;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function duplicate(){
+ const copy=JSON.parse(JSON.stringify(current))
+ copy.t=(copy.t||'無題')+' のコピー';copy.p=false
+ dialog.close();edit(copy);update()
+}
+const catalog=[
+ ['stamp',23,'日付スタンプ','今日の日付を曜日付きで挿入します。',()=>write(new Date().toLocaleDateString('ja-JP',{dateStyle:'full'}))],
+ ['clock',22,'時刻スタンプ','現在の時刻を時分で挿入します。',()=>write(new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))],
+ ['todo',11,'タスク','チェック欄を挿入。本文の四角を押すと完了にできます。',()=>write('☐ ')],
+ ['daily',1,'日記','今日の振り返り用のひな形を挿入します。',()=>write('今日の出来事\n\nうれしかったこと\n\n明日やりたいこと\n')],
+ ['meeting',26,'議事録','議題、決定事項、担当者の欄を挿入します。',()=>write('議題\n\n決定事項\n\n担当者と期限\n')],
+ ['copy',3,'複製','絵柄と書式を保ったコピーを開きます。',duplicate],
+ ['export',20,'テキスト保存','タイトルと本文を .txt で保存します。絵柄は名前に変換します。',exportText],
+ ['focus',32,'集中表示','編集画面の広さを切り替えます。',()=>dialog.classList.toggle('wide')],
+ ['reading',36,'読了時間','本文400文字を1分として目安を表示します。'],
+ ['lines',35,'行数表示','本文の改行から行数を集計します。']
+]
+function toolsForNote(){
+ const box=$('#extras');box.replaceChildren()
+ for(const [id,i,name,desc,run] of catalog){
+ if(!enabled(id)||!run)continue
+ const b=document.createElement('button')
+ b.innerHTML=drawing(i)+name;b.title=desc
+ b.onpointerdown=e=>{remember();e.preventDefault()}
+ b.onclick=()=>{resetPicker();run()}
+ box.append(b)
+ }
+}
+function storeCount(){
+ $('#enabled').textContent=catalog.filter(([id])=>enabled(id)).length+' / 10 件を追加済み'
+}
+for(const [id,i,name,desc] of catalog){
+ const card=document.createElement('div')
+ card.innerHTML='<label>'+drawing(i)+name+'<input type="checkbox" aria-label="'+name+'を追加"></label><small>'+desc+'</small>'
+ const toggle=card.querySelector('input')
+ toggle.checked=enabled(id)
+ toggle.onchange=()=>install(id,toggle.checked)
+ $('#store').append(card)
+}
+function install(id,on){
+ const ids=new Set(prefs.installed)
+ if(on)ids.add(id);else ids.delete(id)
+ prefs.installed=[...ids];persist()
 }
 function counter(){
- const m=catalog[0]
- $('#count').textContent=prefs.dev&&prefs.installed.includes(m.id)&&installable(m)?m.run(Array.from(body.textContent).length):''
+ const n=Array.from(body.textContent).length,items=[]
+ if(enabled('memo.counter'))items.push(n+'文字')
+ if(enabled('lines'))items.push((n?body.textContent.split('\n').length:0)+'行')
+ if(enabled('reading'))items.push('約'+Math.ceil(n/400)+'分')
+ $('#count').textContent=items.join(' · ')
 }
+body.addEventListener('click',e=>{
+ if(!enabled('todo')||current.bin)return
+ const point=document.caretPositionFromPoint?.(e.clientX,e.clientY)
+ const range=point?null:document.caretRangeFromPoint?.(e.clientX,e.clientY)
+ const node=point?.offsetNode||range?.startContainer,offset=point?.offset??range?.startOffset
+ if(node?.nodeType!==3||!body.contains(node))return
+ for(const k of [offset,offset-1]){
+ if(!['☐','☑'].includes(node.data[k]))continue
+ const r=document.createRange();r.setStart(node,k);r.setEnd(node,k+1)
+ const rect=r.getBoundingClientRect()
+ if(e.clientX>=rect.left&&e.clientX<=rect.right){
+ node.replaceData(k,1,node.data[k]==='☐'?'☑':'☐');update();break
+ }
+ }
+})
 body.addEventListener('input',counter)
 function apply(){
+ const root=document.documentElement.style
+ root.setProperty('--paper',({white:'#fff',cream:'#fffaf0',mist:'#f4f5f5'})[prefs.paper])
+ root.setProperty('--font',prefs.font)
+ root.setProperty('--leading',prefs.leading)
+ for(const k of ['dates','compact','pattern'])document.body.dataset[k]=prefs[k]
+ view(prefs.layout==='list')
+ storeCount()
  document.documentElement.style.setProperty('--size',prefs.size+'px')
  $('#diagnostics').hidden=!prefs.dev
  $('#bell').classList.toggle('unread',prefs.badge&&prefs.read!==version)
  counter();render()
 }
 function persist(){localStorage.setItem('mono.preferences',JSON.stringify(prefs));apply()}
-for(const k of ['size','sort','badge','dev','markdown','colors','weight']){
+for(const k of ['paper','font','leading','layout','compact','pattern','dates','size','sort','badge','dev','markdown','colors','weight']){
  const el=$('#'+k),prop=el.type==='checkbox'?'checked':'value'
  el[prop]=prefs[k];el.onchange=()=>{prefs[k]=el[prop];persist()}
 }
-$('#trial').checked=prefs.installed.includes(catalog[0].id)
-$('#trial').onchange=e=>{
- const m=catalog[0],ids=new Set(prefs.installed)
- if(e.target.checked&&installable(m))ids.add(m.id);else ids.delete(m.id)
- prefs.installed=[...ids];persist()
-}
+$('#trial').checked=enabled('memo.counter')
+$('#trial').onchange=e=>install('memo.counter',e.target.checked)
 const panel=$('#panel')
 $('main').append(panel)
 function switchPage(open){
@@ -446,6 +618,7 @@ function switchPage(open){
  document.documentElement.scrollTop=0
 }
 function showPanel(settings){
+ $('.pageArt').outerHTML=drawing(settings?36:32,'pageArt')
  $('#panelTitle').textContent=settings?'設定':'お知らせ'
  $('#preferences').hidden=!settings;$('#news').hidden=settings
  switchPage(true)
