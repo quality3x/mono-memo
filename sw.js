@@ -1,4 +1,4 @@
-const version='1.8.1'
+const version='1.9.0'
 const base=self.registration.scope
 const prefix='mono-memo:'+base+':'
 const name=prefix+version
