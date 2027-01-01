@@ -148,6 +148,39 @@ dialog.wide{width:94vw}dialog.wide #editor{height:61dvh}
 #panel #feed summary{font-family:Georgia,serif;font-size:20px}
 #version{padding-bottom:18px}
 @media(max-width:420px){#actions button{padding:7px;font-size:12px}#extras{max-height:110px;overflow:auto}.bar strong svg{width:41px}}
+
+:root{--font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;--sun:#ffda44}
+body,body *,#panel #feed summary,.bar strong,#preview strong{font-family:var(--font)!important;font-style:normal}
+.bar strong{font-weight:800;letter-spacing:-1px}
+nav button{min-height:46px}
+.iconsOnly nav button{font-size:0;gap:0;justify-content:center;padding:10px}
+.iconsOnly nav button:after{content:none}
+.iconsOnly nav button svg{width:25px;height:25px}
+.iconsOnly nav #bell.unread:after{content:"";left:calc(50% + 5px);top:5px}
+@media(min-width:841px){.iconsOnly main{grid-template-columns:56px minmax(0,1fr)}}
+@media(max-width:840px){.iconsOnly nav{width:min(92%,330px)}}
+article h2{padding-left:43px;line-height:32px}
+article .notebook{position:absolute;top:23px;left:22px;width:35px;height:35px;transform:rotate(-6deg)}
+.list article .notebook,body[data-compact=true] article .notebook{top:18px;left:17px}
+.list article h2{margin-bottom:5px}
+.list article:has(.art){padding-left:19px}
+.list article .art{top:auto;right:72px;left:auto;bottom:35px;width:48px;height:35px}
+.list article h2{margin-right:105px}
+.list article p{margin-right:110px}
+body[data-compact=true] section:not(.list) h2{margin-bottom:6px}
+@media(max-width:680px){article .notebook{top:19px;left:18px}.list article .art{right:53px;bottom:52px}.list article h2{margin-right:88px}}
+[data-accent=yellow] .yellowLayer{display:inline}
+[data-accent=yellow] :is(nav .active,.black,.tools .active) .yellowLayer{fill:#fff6cb}
+#panel #feed summary{font-family:var(--font)}
+[data-accent=yellow] :is(.black,nav .active,#panel .active,#panel input:checked,.tools .active,#actions .active,#palette .active){background:var(--sun);color:#171715;box-shadow:inset 0 0 0 1.3px #222}
+[data-accent=yellow] #panel input:checked:before{background:#222}
+[data-accent=yellow] :is(h1,#panelTitle):after{background:var(--sun);height:6px}
+[data-accent=yellow] #bell.unread:after{background:var(--sun);border-color:#222}
+[data-accent=yellow] button svg{color:#191918}
+[data-accent=yellow] .on svg{fill:var(--sun)}
+[data-accent=yellow] ::selection{background:#ffeb91;color:#111}
+[data-accent=yellow] article:hover{box-shadow:3px 5px 0 var(--sun)}
+[data-accent=yellow] :focus-visible{outline:2px solid #a27400;outline-offset:2px}
 </style>
 <header><div class="bar"><strong><i data-i="note"></i>Memo</strong>
 <label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button></div></header>
@@ -155,11 +188,12 @@ dialog.wide{width:94vw}dialog.wide #editor{height:61dvh}
 <dialog><div class="row"><span id="status"></span><button id="fix" title="ピン留め"><i data-i="pin"></i></button><button title="閉じる" id="closeBtn"><i data-i="close"></i></button></div>
 <input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="actions"><button id="mark"></button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="extras"></div><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
 <div hidden id="panel" aria-labelledby="panelTitle">
-<div class="row"><h2 id="panelTitle"></h2><button id="dismiss" title="閉じる"><i data-i="close"></i></button></div>
+<div class="row"><h2 id="panelTitle"></h2></div>
 <div id="preferences">
 <details open><summary data-art="36">見た目とレイアウト</summary>
 <label>用紙の色<select id="paper"><option value="white">白</option><option value="cream">生成り</option><option value="mist">薄墨</option></select></label>
-<label>本文の書体<select id="font"><option value="sans-serif">ゴシック</option><option value="serif">明朝</option><option value="monospace">等幅</option></select></label>
+<label>タブをアイコンのみで表示<input type="checkbox" id="iconsOnly"></label>
+<label>アクセントカラー<select id="accent"><option value="mono">ブラック</option><option value="yellow">イエロー</option></select></label>
 <label>行間<select id="leading"><option>1.5</option><option>1.9</option><option>2.3</option></select></label>
 <label>編集画面の背景<select id="pattern"><option value="plain">無地</option><option value="lines">横罫</option><option value="dots">ドット</option></select></label>
 <label>一覧の表示<select id="layout"><option value="grid">カード</option><option value="list">リスト</option></select></label>
@@ -196,8 +230,20 @@ Object.assign(paths,{
  picture:'M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 7M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
  arrow:'M4 12h16m-6-6 6 6-6 6'
 })
+const notebookPath='M4 5Q4 3 7 3L20 3Q22 3 22 5L21 20Q21 22 19 22L6 22Q4 22 4 20ZM2 7H6M2 12H6M2 17H6M9 11L9 7L12 9H15L18 7V12Q18 16 13.5 16T9 11M12 12v.6M15.5 12v.6M10 19h7'
+const notebookColor='M5 4H21L20 21H5ZM9 7V13Q13 20 18 13V7L15 9H12Z'
+const washes=new Map([
+ [notebookPath,notebookColor],
+ [paths.search,'M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0'],
+ [paths.pin,'M14 3L21 10 18 11 14 16 14 20 4 10 8 10 13 6Z'],
+ [paths.grid,'M3 3H10V10H3ZM14 14H21V21H14Z'],
+ [paths.picture,'M3 17L8 12 12 16 16 10 21 17V20H3Z']
+])
 function lineIcon(path,attrs='',view='0 0 24 24',width=1.8){
- return '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="'+view+'" '+attrs+'><path style="stroke-width:'+width+'" d="'+path+'"/></svg>'
+ const wash=washes.get(path)||(view.endsWith('108 78')?'M17 53Q12 41 35 32L77 20Q98 19 91 36L76 47Q26 67 17 53Z':'M3 15Q1 11 8 9L18 6Q24 7 20 13L8 18Q4 19 3 15Z')
+ const yellow='<path class="yellowLayer" display="none" stroke="none" fill="#ffda44" fill-rule="evenodd" d="'+wash+'"/>'
+
+ return '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="'+view+'" '+attrs+'>'+yellow+'<path style="stroke-width:'+width+'" d="'+path+'"/></svg>'
 }
 const icon=k=>lineIcon(paths[k],'aria-hidden="true"')
 document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.i))
@@ -265,7 +311,7 @@ function drawing(i,cls){
 function sticker(i){
  const img=document.createElement('img')
  img.dataset.id=i;img.alt=names[i];img.className='sticker'+(!illustrated(i)?' small':'')
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawing(i))
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(prefs.accent==='yellow'?drawing(i).replace('display="none"','display="inline"'):drawing(i))
  return img
 }
 const samples=[
@@ -290,6 +336,7 @@ function save(){
  catch{$('#status').textContent='保存できません。空き容量を確認してください';return false}
 }
 const scene=`<svg class="scene" viewBox="0 0 300 175" aria-hidden="true" style="stroke-width:2.2">
+<path class="yellowLayer" display="none" stroke="none" fill="#ffda44" d="M10 151Q150 132 288 150Q190 166 10 151M121 34L110 13 132 29ZM165 29L189 13 182 35ZM211 32L221 20 232 32 221 44Z"/>
 <path d="M10 151q139 5 278-1M30 159l42 1m104 2 64-2M18 72q9 0 10-14 1 14 10 14-10 1-10 13-1-12-10-13M221 24v16m-8-8h16M55 40v11m-5-6h10"/>
 <g transform="translate(80 1) scale(1.26)"><path d="${art[6]}"/></g>
 <path fill="var(--paper)" d="M76 85Q108 72 150 91Q184 73 220 85l13 58q-42-6-83 6-39-12-85-6z"/>
@@ -313,6 +360,7 @@ function render(){
  a.firstChild.textContent=n.t||'無題'
  populate(a.querySelector('p'),n)
  a.lastChild.textContent=new Date(n.time).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'})
+ a.insertAdjacentHTML('afterbegin',notebook)
  if(art[n.i])a.insertAdjacentHTML('beforeend',drawing(n.i,'art'))
  if(!n.bin){
  const pin=document.createElement('button')
@@ -497,10 +545,12 @@ document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{filter=el
 function view(list){area.classList.toggle('list',list);$('#list').classList.toggle('active',list);$('#grid').classList.toggle('active',!list)}
 for(const k of ['grid','list'])$('#'+k).onclick=()=>{prefs.layout=$('#layout').value=k;persist()}
 // Release history is newest first. Run node release.mjs for every update.
-const releases = [{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
+const releases = [{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
 const version=releases[0].version
-const prefs={paper:'white',font:'sans-serif',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
-$('.bar strong').innerHTML=drawing(6)+'Memo'
+const prefs={paper:'white',iconsOnly:false,accent:'mono',leading:'1.9',pattern:'plain',layout:'grid',compact:false,dates:true,size:'16',sort:'new',badge:true,dev:false,markdown:true,colors:true,weight:true,installed:[],...JSON.parse(localStorage.getItem('mono.preferences')||'{}')}
+const notebook=lineIcon(notebookPath,'class="notebook" aria-hidden="true"','0 0 24 24',1.45)
+$('.bar strong').innerHTML=notebook+'Memo'
+$('#status').insertAdjacentHTML('beforebegin',notebook)
 const sketches={
  all:'M5 4Q13 2 21 4L20 17 15 22 4 21ZM15 21v-5l5 1M8 8l9-1M8 12l6-.5M2 7v11',
  pin:'M13 3l8 7-3 1-4 5v4L4 11l4-1 5-4zM9 15l-6 7M12 8l4 4',
@@ -508,7 +558,14 @@ const sketches={
  bell:'M3 18Q6 16 6 10C6 2 17 1 18 10L21 16Q13 19 3 18M10 20q3 4 5 0M11 4V2',
  settings:'M3 6l5-1m4 0 9-1M3 13l10-1m4 0 4-1M3 20l4-1m4 0 10-1M12 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
 }
+sketches.all=notebookPath
+washes.set(sketches.pin,'M13 3L21 10 18 11 14 16 14 20 4 11 8 10Z')
+washes.set(sketches.bin,'M6 9L19 8 18 20 8 21Z')
+washes.set(sketches.bell,'M3 18Q6 16 6 10C6 2 17 1 18 10L21 16Q13 19 3 18')
+washes.set(sketches.settings,'M13 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0')
 for(const b of document.querySelectorAll('nav button')){
+ b.title=b.textContent.trim()
+ b.setAttribute('aria-label',b.title)
  b.querySelector('svg').outerHTML=lineIcon(sketches[b.dataset.filter||b.id],'aria-hidden="true"','0 0 24 24',1.55)
 }
 $('#panelTitle').parentElement.insertAdjacentHTML('afterbegin',drawing(32,'pageArt'))
@@ -591,7 +648,8 @@ body.addEventListener('input',counter)
 function apply(){
  const root=document.documentElement.style
  root.setProperty('--paper',({white:'#fff',cream:'#fffaf0',mist:'#f4f5f5'})[prefs.paper])
- root.setProperty('--font',prefs.font)
+ document.body.dataset.accent=prefs.accent
+ document.body.classList.toggle('iconsOnly',prefs.iconsOnly)
  root.setProperty('--leading',prefs.leading)
  for(const k of ['dates','compact','pattern'])document.body.dataset[k]=prefs[k]
  view(prefs.layout==='list')
@@ -602,7 +660,7 @@ function apply(){
  counter();render()
 }
 function persist(){localStorage.setItem('mono.preferences',JSON.stringify(prefs));apply()}
-for(const k of ['paper','font','leading','layout','compact','pattern','dates','size','sort','badge','dev','markdown','colors','weight']){
+for(const k of ['paper','iconsOnly','accent','leading','layout','compact','pattern','dates','size','sort','badge','dev','markdown','colors','weight']){
  const el=$('#'+k),prop=el.type==='checkbox'?'checked':'value'
  el[prop]=prefs[k];el.onchange=()=>{prefs[k]=el[prop];persist()}
 }
@@ -623,7 +681,7 @@ function showPanel(settings){
  $('#preferences').hidden=!settings;$('#news').hidden=settings
  switchPage(true)
 }
-$('#dismiss').onclick=()=>switchPage(false)
+
 $('#version').textContent='Memo  v'+version
 $('#settings').onclick=()=>{
  $('#stats').textContent='メモ '+notes.length+'件（ゴミ箱を含む） · 保存データ '+new Blob([localStorage.getItem(key)||'']).size+' B · 拡張 API v1'
