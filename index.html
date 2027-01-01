@@ -53,7 +53,7 @@ body[data-motion=off] *,body[data-motion=off] *::before,body[data-motion=off] *:
 @media(max-width:840px){#monoToast{bottom:calc(105px + env(safe-area-inset-bottom))}#memoDialog[open]{position:fixed;top:var(--vv-top,0px);left:0;margin:0;width:100%;max-width:100%;height:var(--vv-height,100dvh);max-height:var(--vv-height,100dvh);border-radius:0;padding:12px max(14px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}#memoDialog #editor,#memoDialog #preview{flex:1;min-height:50px;height:auto;overscroll-behavior:contain}#memoDialog #heading{font-size:22px;margin:12px 0;flex-shrink:0}#memoDialog #actions{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;min-height:48px}#memoDialog #actions button{min-height:40px;flex:none}#memoDialog #meta{flex-shrink:0;min-height:38px}#memoDialog #meta input,#memoDialog #meta select{font-size:16px}#memoDialog #palette{flex-shrink:0;max-height:22dvh}#memoDialog>.row{flex-shrink:0}#memoDialog>.row button{min-height:44px}#memoDialog #extras{flex-shrink:0;max-height:44px;overflow-x:auto;flex-wrap:nowrap}#searchOptions label{min-width:100px}#searchOptions .filterFields{gap:8px}#findBar{gap:4px}#findBar input{width:100px}#findCount{min-width:45px;text-align:center}#findBar button{min-width:36px}}
 @media(max-width:600px){.recoveryLayout{grid-template-columns:1fr;gap:12px}#recoveryItems{max-height:22dvh}#recoveryPreview{max-height:28dvh}#shortcuts dl{grid-template-columns:1fr}#shortcuts dd{margin-bottom:8px}#automaticTools{padding:12px}#automaticTools button{font-size:13px}}
 
-</style>
+.richPart{display:inline-block;vertical-align:middle;padding:5px;border:1px solid var(--v2-line);border-radius:9px;max-width:100%;overflow:auto}.richPart img{max-width:100%;max-height:260px}.richPart table{border-collapse:collapse}.richPart td{border:1px solid var(--v2-line);padding:4px;min-width:60px}.richPart td input{font:inherit;margin:0;width:90px}.richPart a{color:inherit}.richPart button{font-size:12px}#guide p{display:block}#guideArt svg{width:100px;height:80px}#guide .actions{display:flex;justify-content:flex-end}body[data-motion=on] :is(#guideArt svg,.richPart,#extensionStore[open] #store){animation:monoNod .28s ease-out} </style>
 <header><div class="bar"><strong><i data-i="note"></i>きみへのメモ</strong>
 <label><i data-i="search"></i><input type="search" placeholder="メモを検索" aria-label="メモを検索" id="query"></label><button id="add" class="black"><i data-i="plus"></i>新規メモ</button><button id="menu" title="すべてのメニュー" aria-label="すべてのメニュー"><i data-i="list"></i></button></div></header>
 <main><nav><button data-filter="all"><i data-i="note"></i>すべてのメモ</button><button data-filter="pin"><i data-i="pin"></i>ピン留め</button><button data-filter="bin"><i data-i="bin"></i>ゴミ箱</button><button id="bell" title="お知らせ" aria-label="お知らせ"><i data-i="bell"></i>お知らせ</button><button id="settings" title="設定" aria-label="設定"><i data-i="settings"></i>設定</button></nav><div class="board"><div id="notice" class="flex" hidden>メモのバックアップを取りませんか？<button id="backupNow">今すぐ保存</button><button id="later">明日また</button></div><div class="row"><h1></h1><div class="tools"><button title="グリッド表示" id="grid"><i data-i="grid"></i></button><button title="リスト表示" id="list"><i data-i="list"></i></button></div></div><div id="organizer">
@@ -62,7 +62,7 @@ body[data-motion=off] *,body[data-motion=off] *::before,body[data-motion=off] *:
 <div class="flex"><button id="renameFolder">名前変更</button><button id="dropFolder">フォルダー削除</button></div>
 <div id="tags" class="strip"></div><div id="bulk" class="flex"></div><details id="searchOptions"><summary>絞り込み</summary><div class="filterFields"><label>フォルダー<select id="searchFolder"></select></label><label>タグ<select id="searchTag"></select></label><label>更新日<select id="updatedFilter"><option value="all">指定なし</option><option value="today">今日</option><option value="7">過去7日</option><option value="30">過去30日</option><option value="custom">期間を指定</option></select></label><div id="customDates" hidden><label>開始日<input id="updatedFrom" type="date"></label><label>終了日<input id="updatedTo" type="date"></label></div><button id="clearSearchFilters">条件をリセット</button></div></details><span id="searchResultCount" role="status" aria-live="polite"></span><section></section><button id="moreNotes" hidden>続きを表示</button></div></main>
 <dialog id="memoDialog"><div class="row"><span id="status"></span><button id="fix" title="ピン留め"><i data-i="pin"></i></button><button title="閉じる" id="closeBtn"><i data-i="close"></i></button></div>
-<input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="meta" class="flex"><select aria-label="フォルダー" id="noteFolder"></select><button id="editorFolder" title="フォルダーを作成">＋</button><input id="tagText" placeholder="#タグを空白で区切る" aria-label="タグ"></div><div id="actions"><button id="noteHistoryButton">履歴</button><button id="findToggle">本文検索</button><button id="expandEdit">画面を広く使う</button><button id="backEdit" title="元に戻す" aria-label="元に戻す">↶</button><button id="nextEdit" title="やり直す" aria-label="やり直す">↷</button><button id="mark"></button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="conflictBanner" hidden><p>別のタブでメモや設定が更新されました。上書きを防ぐため保存を一時停止しています。</p><button id="saveConflict">この画面の内容をファイル保存</button><button id="reloadChanges">最新の状態を読み込む</button></div><div id="findBar" hidden><input id="findText" type="search" placeholder="本文内を検索" aria-label="本文内を検索"><span id="findCount" role="status">0 / 0</span><button id="findPrev" title="前の一致箇所" aria-label="前の一致箇所">↑</button><button id="findNext" title="次の一致箇所" aria-label="次の一致箇所">↓</button><button id="findClose" aria-label="本文検索を閉じる">×</button></div><div id="extras"></div><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
+<input id="heading" placeholder="タイトル" aria-label="タイトル"><div id="meta" class="flex"><select aria-label="フォルダー" id="noteFolder"></select><button id="editorFolder" title="フォルダーを作成">＋</button><input id="tagText" placeholder="#タグを空白で区切る" aria-label="タグ"></div><div id="actions"><button id="noteHistoryButton">履歴</button><button id="findToggle">本文検索</button><button id="expandEdit">画面を広く使う</button><button id="backEdit" title="元に戻す" aria-label="元に戻す">↶</button><button id="nextEdit" title="やり直す" aria-label="やり直す">↷</button><button id="mark"></button><button id="addImage">画像</button><button id="addFile">ファイル</button><button id="addTable">表</button><button id="insert"><i data-i="plus"></i>本文に挿入</button><button id="bold" title="太字"><i data-i="bold"></i>太字</button><button id="paint" title="選択した文字に適用"><i data-i="paint"></i>文字色</button><input id="ink" type="color" aria-label="文字色を選択" value="#2455bc"><button id="md"><i data-i="md"></i>プレビュー</button></div><div id="conflictBanner" hidden><p>別のタブでメモや設定が更新されました。上書きを防ぐため保存を一時停止しています。</p><button id="saveConflict">この画面の内容をファイル保存</button><button id="reloadChanges">最新の状態を読み込む</button></div><div id="findBar" hidden><input id="findText" type="search" placeholder="本文内を検索" aria-label="本文内を検索"><span id="findCount" role="status">0 / 0</span><button id="findPrev" title="前の一致箇所" aria-label="前の一致箇所">↑</button><button id="findNext" title="次の一致箇所" aria-label="次の一致箇所">↓</button><button id="findClose" aria-label="本文検索を閉じる">×</button></div><div id="extras"></div><input hidden type="file" id="mediaInput"><div id="palette"></div><div id="preview" hidden></div><div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文" aria-placeholder="メモを書く…"></div><div class="row"><button id="removeBtn"></button><span id="count"></span><button class="black" id="done"></button></div></dialog>
 <div hidden id="panel" aria-labelledby="panelTitle">
 <div class="row"><h2 id="panelTitle"></h2></div>
 <div id="preferences">
@@ -127,19 +127,19 @@ body[data-motion=off] *,body[data-motion=off] *::before,body[data-motion=off] *:
 </details>
 <details><summary data-art="2">開発者機能</summary>
 <label>開発者モード<input type="checkbox" id="dev"></label>
-<div id="diagnostics" hidden><h3>拡張機能ストア</h3>
-<p>すべて無料で、このブラウザ内で動作します。追加した機能は開発者モードを閉じても使えます。</p>
+<div id="diagnostics" hidden>開発者モードが有効です。</div></details><details id="extensionStore"><summary data-art="24">拡張機能ストア</summary><div>
+<p>すべて無料で、このブラウザ内で動作します。追加した機能はオフラインでも使えます。</p>
 <small id="enabled"></small><div id="store"></div></div></details>
-<details id="shortcuts"><summary data-art="29">キーボード操作と使い方</summary><p>MacではCtrlの代わりに⌘を使います。</p><dl><dt><kbd>Ctrl + K</kbd></dt><dd>メモを検索</dd><dt><kbd>Ctrl + Alt + N</kbd></dt><dd>新しいメモ</dd><dt><kbd>Ctrl + F</kbd></dt><dd>編集中の本文を検索</dd><dt><kbd>Enter / Shift + Enter</kbd></dt><dd>本文検索の次 / 前へ</dd><dt><kbd>Ctrl + Enter</kbd></dt><dd>編集を完了</dd><dt><kbd>Ctrl + S</kbd></dt><dd>編集中のメモを保存</dd><dt><kbd>Ctrl + Z / Shift + Z</kbd></dt><dd>元に戻す / やり直す</dd></dl><p>本文の「履歴」で以前の内容を確認して戻せます。設定の「バックアップと復元」では全体の復元ポイントを確認できます。</p></details><small id="version"></small>
+<button id="tutorialAgain">使い方チュートリアル</button><details id="shortcuts"><summary data-art="29">キーボード操作と使い方</summary><p>MacではCtrlの代わりに⌘を使います。</p><dl><dt><kbd>Ctrl + K</kbd></dt><dd>メモを検索</dd><dt><kbd>Ctrl + Alt + N</kbd></dt><dd>新しいメモ</dd><dt><kbd>Ctrl + F</kbd></dt><dd>編集中の本文を検索</dd><dt><kbd>Enter / Shift + Enter</kbd></dt><dd>本文検索の次 / 前へ</dd><dt><kbd>Ctrl + Enter</kbd></dt><dd>編集を完了</dd><dt><kbd>Ctrl + S</kbd></dt><dd>編集中のメモを保存</dd><dt><kbd>Ctrl + Z / Shift + Z</kbd></dt><dd>元に戻す / やり直す</dd></dl><p>本文の「履歴」で以前の内容を確認して戻せます。設定の「バックアップと復元」では全体の復元ポイントを確認できます。</p></details><small id="version"></small>
 </div>
 <div id="news"><div class="tabs"><button id="info">お知らせ</button><button id="history">リリースノート</button></div><div id="feed"></div></div>
 </div>
-<dialog id="jump" aria-label="すべてのメニュー"><div class="row"><h2>メニュー</h2><button title="閉じる"><i data-i="close"></i></button></div></dialog>
+<dialog id="guide"><h2 id="guideTitle"></h2><div id="guideArt"></div><p id="guideCopy"></p><small id="guideStep"></small><div class="actions"><button id="guideExit">閉じる</button><button id="guideBack">戻る</button><button id="guideNext" class="black">次へ</button></div></dialog><dialog id="jump" aria-label="すべてのメニュー"><div class="row"><h2>メニュー</h2><button title="閉じる"><i data-i="close"></i></button></div></dialog>
 <dialog id="welcome" aria-labelledby="welcomeTitle">
 <div id="mascot"></div><h2 id="welcomeTitle">きみへのメモへようこそ</h2>
 <p>公式マスコットの猫、モノです。<br>見た目を選んだら、すぐに書き始められます。</p>
 <label>アクセント<select id="firstColor"><option value="mono">ブラック</option><option value="yellow">イエロー</option></select></label>
-<label>画面の明るさ<select id="firstAppearance"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><details id="firstExtras"><summary>ほかの設定も選ぶ（後から変更できます）</summary><label>タブ表示<select id="firstTabs"><option value="full">名前とアイコン</option><option value="short">アイコンのみ</option></select></label>
+<label>画面の明るさ<select id="firstAppearance"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><label>開始時に使い方を見る<input id="firstGuide" type="checkbox" checked></label><details id="firstExtras"><summary>ほかの設定も選ぶ（後から変更できます）</summary><label>タブ表示<select id="firstTabs"><option value="full">名前とアイコン</option><option value="short">アイコンのみ</option></select></label>
 <label id="firstSeason">季節のテーマ<select id="firstWinter"><option value="off">通常</option><option value="on">冬のセットを受け取る</option></select></label>
 </details><p>メモはこのブラウザに保存されます。履歴と自動バックアップはオン。設定からいつでも変更できます。</p>
 <button class="black" id="start">この設定で始める</button><button id="firstRestore">バックアップから復元</button><div id="welcomeStatus" role="status"></div></dialog>
@@ -152,7 +152,7 @@ body[data-motion=off] *,body[data-motion=off] *::before,body[data-motion=off] *:
 
 <input type="file" accept=".json,application/json" id="file" hidden>
 <script>
-const releases = [{"version":"2.0.0","changes":["端末内の自動バックアップとメモごとの履歴から復元できます","スマホの編集画面とPCのキーボード操作を改善しました","更新日・タグ・フォルダーで絞り込み、本文の一致箇所を順番に確認できます","設定を検索でき、初回設定が簡単になりました","猫のモノが保存をお知らせします。動きは設定で変更できます"]},{"version":"1.9.1","changes":["猫のモノ5点と暮らしの絵柄5点を追加しました","モノのコレクションで冬の絵柄を毎年12〜2月に無料で受け取り、入手後は一年中使えます","検索語をアクセントカラーで強調し、パソコンで全画面編集できるようにしました","画面の文字サイズ、余白、配置とダークモードの見やすさを改善しました","ダークモードを見た目とレイアウトへ、バックアップ通知をバックアップと復元へ移しました","不要な処理を整理し、一覧表示の速度と保存・操作の安定性を改善しました","任意の無料枠サーバーへの接続用ファイルを用意しました（未接続）"]},{"version":"1.9.0","changes":["フォルダーとタグで整理。メモを長押ししてフォルダーに移動すると専用の効果音が鳴ります","複数のメモをまとめて移動・タグ付け・ピン留め・削除・復元できます","編集と整理に元に戻す・やり直すボタンを追加しました","ダークモードと、一覧に表示するバックアップのリマインダーを追加しました"]},{"version":"1.8.1","changes":["新規メモの作成音は、内容を入力して「完了」を押したときに鳴るようになりました","一覧の再描画と本文の重複保存を減らし、アプリを軽量化しました"]},{"version":"1.8.0","changes":["アプリ名を「きみへのメモ」に変更しました。以前のメモと設定はそのまま使えます","メモ作成やゴミ箱への移動、復元などに7種類の効果音を追加しました","設定で効果音のオン・オフ、音量調整、試聴ができます"]},{"version":"1.7.0","changes":["ホーム画面から起動できるようになりました。設定からインストール方法を確認できます","初回の準備完了後は、オフラインでも起動・編集・検索・保存できます"]},{"version":"1.6.0","changes":["一覧でメモを左にスワイプすると削除ボタンが表示されます","設定のジェスチャーで、ゴミ箱への移動と確認付きの完全削除を選べます","右スワイプで編集、目印の変更、ピン留め・解除ができます"]},{"version":"1.5.0","changes":["メモ・ゴミ箱・設定をまとめて端末に保存し、JSONから復元できるようにしました","猫のモノが公式マスコットに。季節限定の冬テーマと6種類のイラストを配布","タブを8候補から1〜5個選び、好きな順に配置できるようにしました","初回起動時の設定とバックアップの読み込みを追加"]},{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
+const releases = [{"version":"2.1.0","changes":["画像・ファイル・編集できる表をメモに挿入できます","拡張機能ストアを正式公開し、テストメモ作成を追加しました","初期設定からチュートリアルを選べるようになり、画面の動きを追加しました"]},{"version":"2.0.0","changes":["端末内の自動バックアップとメモごとの履歴から復元できます","スマホの編集画面とPCのキーボード操作を改善しました","更新日・タグ・フォルダーで絞り込み、本文の一致箇所を順番に確認できます","設定を検索でき、初回設定が簡単になりました","猫のモノが保存をお知らせします。動きは設定で変更できます"]},{"version":"1.9.1","changes":["猫のモノ5点と暮らしの絵柄5点を追加しました","モノのコレクションで冬の絵柄を毎年12〜2月に無料で受け取り、入手後は一年中使えます","検索語をアクセントカラーで強調し、パソコンで全画面編集できるようにしました","画面の文字サイズ、余白、配置とダークモードの見やすさを改善しました","ダークモードを見た目とレイアウトへ、バックアップ通知をバックアップと復元へ移しました","不要な処理を整理し、一覧表示の速度と保存・操作の安定性を改善しました","任意の無料枠サーバーへの接続用ファイルを用意しました（未接続）"]},{"version":"1.9.0","changes":["フォルダーとタグで整理。メモを長押ししてフォルダーに移動すると専用の効果音が鳴ります","複数のメモをまとめて移動・タグ付け・ピン留め・削除・復元できます","編集と整理に元に戻す・やり直すボタンを追加しました","ダークモードと、一覧に表示するバックアップのリマインダーを追加しました"]},{"version":"1.8.1","changes":["新規メモの作成音は、内容を入力して「完了」を押したときに鳴るようになりました","一覧の再描画と本文の重複保存を減らし、アプリを軽量化しました"]},{"version":"1.8.0","changes":["アプリ名を「きみへのメモ」に変更しました。以前のメモと設定はそのまま使えます","メモ作成やゴミ箱への移動、復元などに7種類の効果音を追加しました","設定で効果音のオン・オフ、音量調整、試聴ができます"]},{"version":"1.7.0","changes":["ホーム画面から起動できるようになりました。設定からインストール方法を確認できます","初回の準備完了後は、オフラインでも起動・編集・検索・保存できます"]},{"version":"1.6.0","changes":["一覧でメモを左にスワイプすると削除ボタンが表示されます","設定のジェスチャーで、ゴミ箱への移動と確認付きの完全削除を選べます","右スワイプで編集、目印の変更、ピン留め・解除ができます"]},{"version":"1.5.0","changes":["メモ・ゴミ箱・設定をまとめて端末に保存し、JSONから復元できるようにしました","猫のモノが公式マスコットに。季節限定の冬テーマと6種類のイラストを配布","タブを8候補から1〜5個選び、好きな順に配置できるようにしました","初回起動時の設定とバックアップの読み込みを追加"]},{"version":"1.4.0","changes":["タブをアイコンのみで表示する設定を追加","イエローのアクセントカラーとアイコンの黄色版を追加","猫のリングノートをアプリと各メモの左上に配置","設定とお知らせの閉じるボタンを削除し、書体をゴシック体に統一"]},{"version":"1.3.0","changes":["猫とノートの線画を中心に、一覧や設定のデザインを統一","Markdown、文字色、太字、文字数表示、データ診断を正式機能に変更","開発者機能に10種類の無料ツールを選べる拡張機能ストアを追加","用紙の色、書体、行間、罫線、一覧の表示方法を保存できるように変更"]},{"version":"1.2.0","changes":["追加したイラスト10種類とアイコン5種類を選択欄の先頭に表示","初期メモを廃止し、未編集のサンプルを削除","開発者モードにMarkdownプレビュー、文字色、太字を追加","操作アイコンと絵柄をモノクロの線画に統一"]},{"version":"1.1.0","changes":["イラスト10種類とアイコン5種類を追加し、全45種類に拡充","設定とお知らせをタブに移動。スマホでは下部、デスクトップでは左側に表示"]},{"version":"1.0.0","changes":["目印と本文に使える絵柄を15種類から30種類に拡充","文字サイズ、並び順、未読マークの設定を追加","お知らせとリリースノートを追加","開発者向けの診断と拡張機能のテストに対応"]}]
 const $ = e => document.querySelector(e), paths = {
   bell: "M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2V1",
   settings: "M9 3l1-2h4l1 3 3 1 3 1 1 4-2 2 2 3-2 4-3-1-2 2-1 2h-4l-1-3-3-1-3 1-2-4 2-3-2-2 2-4 3 1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
@@ -449,6 +449,23 @@ function render() {
   }
 }
 
+const richNodes=new WeakMap();
+function validPart(v){
+ if(!v||typeof v!=='object')return false;
+ if(v.kind==='table')return Array.isArray(v.rows)&&v.rows.length>=1&&v.rows.length<=20&&v.rows.every(row=>Array.isArray(row)&&row.length===v.rows[0].length&&row.length>=1&&row.length<=8&&row.every(cell=>typeof cell==='string'));
+ return ['image','file'].includes(v.kind)&&typeof v.name==='string'&&typeof v.data==='string'&&v.data.length<710000&&/^[A-Za-z0-9+/]*={0,2}$/.test(v.data)&&v.data.length%4===0&&(v.kind==='file'||['image/png','image/jpeg','image/webp','image/gif'].includes(v.mime));
+}
+function partLabel(v){return typeof v==='number'?names[v]:v.kind==='table'?v.rows.map(row=>row.join(' ｜ ')).join(' / '):v.name}
+function renderPart(v,editable){
+ if(typeof v==='number')return sticker(v);
+ const box=document.createElement('span');box.contentEditable='false';box.className='richPart';richNodes.set(box,v);
+ if(v.kind==='table'){
+ const table=document.createElement('table');for(const [i,row] of v.rows.entries()){const tr=table.insertRow();for(const [j,value] of row.entries()){const td=tr.insertCell();if(editable){const field=document.createElement('input');field.value=value;field.setAttribute('aria-label',(i+1)+'行 '+(j+1)+'列');field.oninput=ev=>{ev.stopPropagation();v.rows[i][j]=field.value;update()};td.append(field)}else td.textContent=value}}box.append(table)
+ }else if(v.kind==='image'){const img=new Image();img.alt=v.name;img.src='data:'+v.mime+';base64,'+v.data;box.append(img)}
+ else {const link=document.createElement('a');link.download=v.name;link.href='data:application/octet-stream;base64,'+v.data;link.textContent='↓ '+v.name;link.onclick=e=>e.stopPropagation();box.append(link)}
+ if(editable){const remove=document.createElement('button');remove.textContent='取り除く';remove.onclick=()=>{box.remove();caret=null;update()};box.append(remove)}
+ return box
+}
 const palette = $("#palette"), mark = $("#mark"), insert = $("#insert");
 
 let caret;
@@ -458,7 +475,7 @@ function populate(e, t) {
   for (const [n, o] of (t.parts || [ t.b ]).entries()) {
     const r = t.styles?.[n];
     if ("string" != typeof o) {
-      e.append(sticker(o));
+      e.append(renderPart(o,e===body));
       continue;
     }
     if (!r) {
@@ -474,7 +491,7 @@ function populate(e, t) {
 function serialize() {
   const e = [], t = {};
   return function n(o) {
-    for (const r of o.childNodes) if (3 === r.nodeType) {
+    for (const r of o.childNodes) if (richNodes.has(r)) { e.push(richNodes.get(r)); } else if (3 === r.nodeType) {
       let n = !1, o = "";
       for (let e = r.parentElement; e && e !== body; e = e.parentElement) {
         const t = e.style.fontWeight;
@@ -535,7 +552,7 @@ function choose(e) {
 
 function update() {
   current.t = title.value, this !== title && (counter(), current.parts = serialize(), 
-  current.b = current.parts.map(e => "string" == typeof e ? e : names[e]).join(""), 
+  current.b = current.parts.map(e => "string" == typeof e ? e : partLabel(e)).join(""), 
   compactNote(current)), current.time = Date.now();
   const e = !notes.includes(current);
   e && (notes.unshift(current), filter = "all", query.value = ""), editorSnapshot();
@@ -572,7 +589,7 @@ function markdownPreview() {
     o = o.replace(/^(#{1,3}|>) +/, "").replace(/^[-*] /, "• ");
     for (const e of o.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g)) {
       const n = e.startsWith("**") && e.length > 4 ? "strong" : e.startsWith("*") && e.endsWith("*") && e.length > 2 ? "em" : e.startsWith("`") && e.endsWith("`") && e.length > 2 ? "code" : "span", o = document.createElement(n), s = "strong" === n ? 2 : "span" === n ? 0 : 1;
-      for (const [n, r] of (s ? e.slice(s, -s) : e).split("￼").entries()) n && t.length && o.append(sticker(t.shift())), 
+      for (const [n, r] of (s ? e.slice(s, -s) : e).split("￼").entries()) n && t.length && o.append(renderPart(t.shift(),false)), 
       o.append(r);
       r.append(o);
     }
@@ -1023,7 +1040,7 @@ function duplicate() {
   update();
 }
 
-const catalog = [ [ "stamp", 23, "日付スタンプ", "今日の日付を曜日付きで挿入します。", () => write((new Date).toLocaleDateString("ja-JP", {
+const catalog = [ ["testMemo",53,"テストメモ","編集画面のボタンから、練習用の新しいメモを作成します。",()=>{dialog.close();refreshList();edit({t:"モノのテストメモ",b:"ここに文章を書いたり、画像や表を挿入してみよう。",p:false,tags:["練習"]});update()}], [ "stamp", 23, "日付スタンプ", "今日の日付を曜日付きで挿入します。", () => write((new Date).toLocaleDateString("ja-JP", {
   dateStyle: "full"
 })) ], [ "clock", 22, "時刻スタンプ", "現在の時刻を時分で挿入します。", () => write((new Date).toLocaleTimeString("ja-JP", {
   hour: "2-digit",
@@ -1045,7 +1062,7 @@ function toolsForNote() {
 }
 
 function storeCount() {
-  $("#enabled").textContent = catalog.filter(([e]) => enabled(e)).length + " / 10 件を追加済み";
+  $("#enabled").textContent = catalog.filter(([e]) => enabled(e)).length + " / "+catalog.length+" 件を追加済み";
 }
 
 for (const [e, t, n, o] of catalog) {
@@ -1184,7 +1201,7 @@ $("main").append(panel), $("#version").textContent = "きみへのメモ  v" + v
   $("#stats").textContent = "メモ " + notes.length + "件（ゴミ箱を含む） · 保存データ " + new Blob([ localStorage.getItem(key) || "" ]).size + " B · 拡張 API v1", 
   $("#result").textContent = "", showPanel(!0);
 }, $("#inspect").onclick = () => {
-  const e = e => Number.isInteger(e) && !!art[e], t = notes.every(t => "string" == typeof t.t && "string" == typeof t.b && Number.isFinite(t.time) && (null == t.i || e(t.i)) && (!t.parts || t.parts.every(t => "string" == typeof t || e(t))));
+  const e = e => Number.isInteger(e) && !!art[e], t = notes.every(t => "string" == typeof t.t && "string" == typeof t.b && Number.isFinite(t.time) && (null == t.i || e(t.i)) && (!t.parts || t.parts.every(t => "string" == typeof t || e(t) || validPart(t))));
   $("#result").textContent = t ? "全メモの形式と絵柄の参照は正常です。" : "形式または絵柄の参照に問題があります。";
 }, $("#info").onclick = () => feed(!1), $("#history").onclick = () => feed(!0), 
 $("#bell").onclick = () => {
@@ -1298,7 +1315,7 @@ function checkBackup(e) {
   for (const e of [ "lastBackup", "snooze" ]) t(void 0 === r[e] || Number.isFinite(r[e]));
   for (const s of e.notes) if (t(s && (!s.folder || r.folders?.includes(s.folder)) && (void 0 === s.tags || Array.isArray(s.tags) && s.tags.every(e => "string" == typeof e))), 
   t(n(s) && "string" == typeof s.t && "string" == typeof s.b && Number.isFinite(s.time) && "boolean" == typeof s.p && (void 0 === s.bin || "boolean" == typeof s.bin) && (null == s.i || o(s.i))), 
-  void 0 !== s.parts && t(Array.isArray(s.parts) && s.parts.every(e => "string" == typeof e || o(e))), 
+  void 0 !== s.parts && t(Array.isArray(s.parts) && s.parts.every(e => "string" == typeof e || o(e) || validPart(e))), 
   void 0 !== s.styles) {
     t(n(s.styles));
     for (const [e, o] of Object.entries(s.styles)) t(/^\d+$/.test(e) && "string" == typeof s.parts?.[e] && n(o) && "boolean" == typeof o.bold && "string" == typeof o.color);
@@ -1700,6 +1717,22 @@ $('#removeBtn').onclick=()=>current.bin?erasePermanently(current):originalRemove
 removeBySwipe=note=>prefs.swipeDelete==='permanent'?erasePermanently(note):originalSwipeRemove(note);
 $('#start').onclick=()=>{prefs.appearance=$('#firstAppearance').value;$('#appearance').value=prefs.appearance;originalStart();if(prefs.autoBackup)captureBackup('はじめの設定').catch(recoveryError);showFeedback('モノと一緒に、最初のメモを書こう',53)};
 
+function insertMedia(kind){
+ remember();const target=current,input=$('#mediaInput');input.value='';input.accept=kind==='image'?'image/png,image/jpeg,image/webp,image/gif':'';
+ input.onchange=async()=>{const file=input.files[0];if(!file)return;
+ if(file.size>512*1024)return alert('1ファイル512 KBまで追加できます。');
+ const reader=new FileReader();reader.onerror=()=>alert('ファイルを読み込めませんでした。');reader.onload=()=>{if(current!==target||!dialog.open)return;
+ const part={kind,name:file.name,mime:file.type,data:reader.result.split(',')[1]};if(!validPart(part))return alert('対応していない形式です。');
+ if(JSON.stringify(notes).length+part.data.length*2>3800000)return alert('端末内の保存容量が不足しています。');
+ put(renderPart(part,true))};reader.readAsDataURL(file)};input.click()
+}
+$('#addImage').onclick=()=>insertMedia('image');$('#addFile').onclick=()=>insertMedia('file');
+$('#addTable').onclick=()=>{remember();const size=prompt('行数 × 列数（最大20行・8列）','3×3');if(!size)return;const m=size.trim().match(/^(\d+)\s*[×xX,]\s*(\d+)$/);if(!m||+m[1]<1||+m[1]>20||+m[2]<1||+m[2]>8)return alert('例：3×3 と入力してください。');put(renderPart({kind:'table',rows:Array.from({length:+m[1]},()=>Array(+m[2]).fill(''))},true))};
+const guideSteps=[['最初のメモを書く','「新規メモ」を開き、タイトルと本文を書いて「完了」を押します。',53],['画像・ファイル・表','編集ツールの「画像」「ファイル」で端末から選べます。「表」では行数と列数を指定し、各セルに入力できます。',52],['整理して探す','フォルダーやタグで整理し、検索欄から言葉を探せます。',54],['履歴とバックアップ','編集画面の「履歴」で以前の内容に戻せます。設定からバックアップファイルも保存できます。',55],['拡張機能を使う','設定の「拡張機能ストア」でテストメモを追加すると、編集画面から練習用メモを作れます。',51]];
+let guideIndex=0;function guidePage(){const [heading,copy,id]=guideSteps[guideIndex];$('#guideTitle').textContent=heading;$('#guideArt').innerHTML=drawing(id);$('#guideCopy').textContent=copy;$('#guideStep').textContent=(guideIndex+1)+' / '+guideSteps.length;$('#guideBack').disabled=!guideIndex;$('#guideNext').textContent=guideIndex===4?'完了':'次へ'}
+function openGuide(){guideIndex=0;guidePage();$('#guide').showModal()}
+$('#tutorialAgain').onclick=openGuide;$('#guideExit').onclick=()=>$('#guide').close();$('#guideBack').onclick=()=>{guideIndex--;guidePage()};$('#guideNext').onclick=()=>{if(guideIndex===4)return $('#guide').close();guideIndex++;guidePage()};
+const startWithGuide=$('#start').onclick;$('#start').onclick=()=>{startWithGuide();if($('#firstGuide').checked)openGuide()};
 initV2();
 if(!firstVisit&&!JSON.parse(localStorage.getItem(prefKey)||'{}').lastBackup){localStorage.setItem(prefKey,JSON.stringify(prefs));storedPrefs=localStorage.getItem(prefKey)}
 baseline=pack();historyButtons();apply();if(firstVisit)welcome.showModal();

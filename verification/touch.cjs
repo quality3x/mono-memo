@@ -15,7 +15,7 @@ server.listen(0,'127.0.0.1',async()=>{
  let p=await ctx.newPage()
  p.on('pageerror',console.error)
  await p.setViewportSize({width:375,height:800});await p.goto(url)
- await p.click('#start')
+ await p.uncheck('#firstGuide');await p.click('#start')
  p.once('dialog',d=>d.accept('旅行'))
  await p.click('#addFolder')
  await p.click('#add');await p.fill('#heading','旅先');await p.fill('#editor','地図')

@@ -4,7 +4,7 @@ for(const month of [1,2,3,11,12]){
 const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.route('http://localhost/**',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html')}));
 await p.addInitScript(month=>{const D=Date;window.Date=class extends D{constructor(...a){super(...(a.length?a:[2028,month-1,15]))}static now(){return new D(2028,month-1,15).getTime()}}},month);
-await p.goto('http://localhost');await p.click('#start');
+await p.goto('http://localhost');await p.uncheck('#firstGuide');await p.click('#start');
 await p.evaluate(()=>{prefs.snowPack=false;prefs.winter=false;persist()});
 await p.click('#settings');await p.click('#season summary');
 const winter=[12,1,2].includes(month);assert.equal(await p.isVisible('#claim'),winter);
@@ -27,7 +27,7 @@ await p.click('#add');await p.click('#closeBtn');
 assert.equal(await p.locator('article img[data-id="46"]').count(),1);
 assert.equal(errors.length,0,errors.join('\n'));await p.close();
 }
-const p=await browser.newPage({viewport:{width:1440,height:1000}});await p.route('http://localhost/**',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html')}));await p.goto('http://localhost');await p.click('#start');
+const p=await browser.newPage({viewport:{width:1440,height:1000}});await p.route('http://localhost/**',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html')}));await p.goto('http://localhost');await p.uncheck('#firstGuide');await p.click('#start');
 await p.evaluate(()=>{notes=[{t:'旅の計画',b:'遠い場所へ。'.repeat(100)+'猫を探そう',p:false,time:Date.now(),tags:['旅']}];save();render()});await p.fill('#query','猫');await p.waitForTimeout(200);assert.equal(await p.textContent('article mark'),'猫');await p.click('article');assert(await p.evaluate(()=>CSS.highlights.get('search-result').size===1));assert(await p.locator('dialog.desktopEditor').isVisible());await p.screenshot({path:'/tmp/editor191.png'});await p.fill('#editor','猫の思い出');await p.click('#done');assert.equal(await p.evaluate(()=>notes[0].b),'猫の思い出');await p.fill('#query','');await p.waitForTimeout(200);assert.equal(await p.locator('article mark').count(),0);
 await p.click('#settings');assert.equal(await p.locator('#appearance').evaluate(e=>e.closest('details').id),'layoutSettings');assert.equal(await p.locator('#remind').evaluate(e=>e.closest('details').id),'backup');await p.selectOption('#appearance','dark');await p.selectOption('#accent','yellow');await p.selectOption('#uiSize','18');await p.click('#season summary');await p.screenshot({path:'/tmp/settings191.png'});
 for(const width of [375,768,1440]){await p.setViewportSize({width,height:1000});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);}
