@@ -1,0 +1,18 @@
+import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+const moduleFrom=async p=>import('data:text/javascript;base64,'+Buffer.from(await readFile(p)).toString('base64'));
+const {default:worker}=await moduleFrom('server/worker.js');let saved=null;
+const env={BACKUP_TOKEN:'test-token',ALLOWED_ORIGIN:'https://memo.example',BACKUPS:{get:async()=>saved,put:async(_,v)=>saved=v}};
+const invoke=(method='GET',headers={},body)=>worker.fetch(new Request('https://server.example/backup',{method,headers,body}),env);
+assert.equal((await invoke()).status,401);
+const h={Authorization:'Bearer test-token','Content-Type':'application/json',Origin:'https://memo.example'};
+assert.equal((await invoke('GET',{...h,Origin:'https://evil.example'})).status,403);
+assert.equal((await invoke('GET',h)).status,404);
+assert.equal((await invoke('PUT',h,'oops')).status,400);
+const backup={app:'きみへのメモ',schema:1,notes:[],preferences:{snowPack:true}};
+assert.equal((await invoke('PUT',h,JSON.stringify(backup))).status,200);
+assert.deepEqual(await (await invoke('GET',h)).json(),backup);
+assert.equal((await invoke('OPTIONS',{Origin:h.Origin})).headers.get('Access-Control-Allow-Origin'),h.Origin);
+const {createBackupClient}=await moduleFrom('server-adapter.js');assert.throws(()=>createBackupClient('http://invalid',()=>''));
+globalThis.fetch=async(url,init)=>worker.fetch(new Request(url,init),env);
+const client=createBackupClient('https://server.example',async()=>'test-token');await client.upload(backup);assert.deepEqual(await client.download(),backup);
+console.log('optional server: authorization, CORS, malformed JSON, missing backup, upload/download and adapter interoperability PASS');

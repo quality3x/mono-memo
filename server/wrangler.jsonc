@@ -1,0 +1,7 @@
+{
+ "name": "kimi-memo-backup",
+ "main": "worker.js",
+ "compatibility_date": "2025-01-01",
+ "vars": {"ALLOWED_ORIGIN": "https://quality3x.github.io"},
+ "kv_namespaces": [{"binding": "BACKUPS", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"}]
+}
