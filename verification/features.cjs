@@ -18,7 +18,7 @@ await p.locator('#palette button').first().click();await p.locator('#insertMenu'
 assert(await p.evaluate(()=>notes[0].parts.some(x=>x===60)));
 const snap=await p.evaluate(()=>JSON.stringify(snapshot()));
 await p.evaluate(()=>{prefs.snowPack=false;persist()});
-await p.click('#settings');await p.click('#backup summary');p.once('dialog',d=>d.accept());await p.locator('#file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(snap)});await p.waitForTimeout(200);
+await p.click('#settings');await p.click('#backup summary');p.once('dialog',d=>d.accept());await p.locator('#file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(snap)});await p.waitForFunction(()=>typeof prefs!=="undefined"&&prefs.snowPack&&notes[0]?.parts?.includes(60));
 assert(await p.evaluate(()=>prefs.snowPack&&notes[0].parts.includes(60)));
 assert(await p.evaluate(()=>{for(let y=2026;y<2030;y++)for(let m=0;m<12;m++)if(inSeason(seasonalSeries[0],new Date(y,m,15))!==[0,1,11].includes(m))return false;return true}));
 assert(await p.evaluate(()=>{const old=snapshot();old.preferences={...prefs,snowPack:false};replaceData(checkBackup(old));return JSON.parse(localStorage.getItem('mono.preferences')).snowPack}));

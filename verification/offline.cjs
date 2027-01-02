@@ -31,7 +31,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.goto(url+'index.html');assert.equal(await p.textContent('article p'),'再編集')
  await p.click('#settings');await p.click('#offline summary')
  console.log(await p.textContent('#offlineState'),await p.textContent('#version'))
- await p.click('#bell');await p.click('#history');assert.equal(await p.textContent('#feed summary'),'v2.3.0')
+ await p.click('#bell');await p.click('#history');assert.equal(await p.textContent('#feed summary'),'v2.4.0')
  assert.equal(await p.title(),'きみへのメモ')
  await p.click('#settings');await p.click('#sounds summary')
  await p.evaluate(()=>{window.plays=0;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...a){window.plays++;return start.apply(this,a)}})
